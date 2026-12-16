@@ -27,8 +27,8 @@ export const profile = {
   /** نبذة البطل — مكتوبة كما أتحدّث، لا كما تُكتب السير الذاتية. */
   intro: [
     {
-      en: "I'm Abdulrahman, a software engineer based in Buraydah. For six years I've built products and stayed with them after launch — Flutter apps, Django backends, Next.js web, payment integrations and real-time systems.",
-      ar: "أنا عبدالرحمن، مهندس برمجيات مقيم في بريدة. منذ ستّ سنوات أبني منتجات وأبقى معها بعد الإطلاق — تطبيقات Flutter، وخلفيات Django، وواجهات Next.js، وتكاملات الدفع والأنظمة اللحظية.",
+      en: "I'm Abdulrahman, a software engineer based in Buraydah. For seven years I've built products and stayed with them after launch — Flutter apps, Django backends, Next.js web, payment integrations and real-time systems.",
+      ar: "أنا عبدالرحمن، مهندس برمجيات مقيم في بريدة. منذ سبع سنوات أبني منتجات وأبقى معها بعد الإطلاق — تطبيقات Flutter، وخلفيات Django، وواجهات Next.js، وتكاملات الدفع والأنظمة اللحظية.",
     },
     {
       en: "Today I lead engineering at Somow and I'm responsible for Abber, Wisal and Azbah — from architecture and the backend through payments, releases and whatever breaks in production.",
@@ -115,7 +115,7 @@ export const sections = {
 
 /** أرقام تظهر كعدّادات متحرّكة. */
 export const stats: { value: number; suffix: string; label: L }[] = [
-  { value: 6, suffix: "+", label: { en: "Years engineering", ar: "سنوات في الهندسة" } },
+  { value: 7, suffix: "+", label: { en: "Years engineering", ar: "سنوات في الهندسة" } },
   { value: 101, suffix: "", label: { en: "Apps & services shipped", ar: "تطبيقات وخدمات مُنجَزة" } },
   { value: 20, suffix: "", label: { en: "Live on Apple, Google & Huawei", ar: "منشورة الآن على المتاجر" } },
   { value: 7.6, suffix: "M+", label: { en: "Lines of code authored", ar: "أسطر برمجية مؤلَّفة" } },
