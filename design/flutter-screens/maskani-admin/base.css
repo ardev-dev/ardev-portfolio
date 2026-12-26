@@ -6,7 +6,7 @@
 @font-face{font-family:Plex;src:url('file:///Users/ar/MyDocuments/projects/maskani/maskani_admin/assets/fonts/plex/IBMPlexSansArabic-Bold.ttf');font-weight:700}
 @font-face{font-family:SolL;src:url('file:///Users/ar/MyDocuments/projects/solar_community_icons/assets/fonts/solar_linear_icons.ttf')}
 @font-face{font-family:SolB;src:url('file:///Users/ar/MyDocuments/projects/solar_community_icons/assets/fonts/solar_bold_icons.ttf')}
-:root{--primary:#171539;--gold:#FFC107;--bg:#F6F6FB;--surface:#FFFFFF;--tp:#050536;--ts:#5A5F72;--hint:#6B7080;--divider:#E7E7F0;--error:#EF4444;--success:#10B981;--warning:#F59E0B;--info:#2563EB}
+:root{--primary:#0F3D40;--gold:#F5AE3D;--bg:#F4F7F6;--surface:#FFFFFF;--tp:#10201F;--ts:#46585A;--hint:#5C6C6D;--divider:#E0E8E6;--error:#B3372B;--success:#1F7A51;--warning:#F5AE3D;--info:#2C7376}
 body{background:var(--bg);color:var(--tp);font-family:Plex,sans-serif;font-size:14px}
 .sl,.sb{font-style:normal;font-weight:400;line-height:1;display:inline-block;direction:ltr;flex:none}
 .sl{font-family:SolL}.sb{font-family:SolB}
