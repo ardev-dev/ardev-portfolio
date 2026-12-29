@@ -35,7 +35,7 @@ export function compose(o, shots, icon, lang) {
   if (lay === "web") { const w = o.pw ?? 1200, y = o.y ?? 366, h = (shots[0].h - (o.oy ?? 0)) * ((w * (o.zoom ?? 1)) / shots[0].w) + w * 0.03; pn(0, o.x ?? 200, y, w, { zoom: o.zoom, ox: o.ox, oy: o.oy, h: Math.max(h, H - y + 30) }); }
   if (lay === "side") pn(0, o.x ?? -48, o.y ?? 128, o.pw ?? 850, { zoom: o.zoom ?? 1.5, ox: o.ox, oy: o.oy, h: o.ph ?? 1000 });
   if (lay === "code") { // النافذة بطول شيفرتها، موسّطة، ولا تتجاوز الحافة
-    const pw = o.pw ?? 748, zoom = o.zoom ?? 1.9, oy = o.oy ?? 62, full = (shots[0].h - oy) * ((pw * zoom) / shots[0].w) + 40, h = Math.min(full, 1000), y = o.y ?? (full > 860 ? 128 : (H - full) / 2);
+    const pw = o.pw ?? 748, zoom = o.zoom ?? 1.9, oy = o.oy ?? 62, full = o.ph ?? (shots[0].h - oy) * ((pw * zoom) / shots[0].w) + 40, h = Math.min(full, 1000), y = o.y ?? (full > 860 ? 128 : (H - full) / 2);
     pn(0, o.x ?? 72, y, pw, { zoom, ox: o.ox, oy, h, bar: o.bar ?? "#181a20" });
   }
   if (lay === "webphone") { pn(0, o.x ?? -96, o.y ?? 120, o.pw ?? 860); ph(1, o.x2 ?? 516, o.y2 ?? 250, o.pw2 ?? 330); }
@@ -47,7 +47,7 @@ export function compose(o, shots, icon, lang) {
   const up = (o.lifts ?? []).map((l) => {
     const q = { shade: sh, rot: (l.rot ?? 0) * M, rad: l.rad, rim: l.rim === 0 ? undefined : rim, inset: l.inset };
     if (l.s !== undefined) { const s = shots[l.s], r = l.r ?? [0, 0, s.w, s.h]; const d = l.on !== undefined && dev[l.on]; return d ? piece(s, r, d.x + l.p[0] * d.k, d.y + l.p[1] * d.k, l.p[2] * d.k, { ...q, inset: l.inset ?? 0 }) : piece(s, r, en ? W - l.x : l.x, l.y, l.w, { ...q, inset: l.inset ?? 0 }); }
-    const i = l.i ?? 0; return lift(dev[i], shots[i], l.r, l.k ?? 1.24, (l.dx ?? 0) * M, l.dy ?? 0, q);
+    const i = l.i ?? 0; return lift(dev[i], shots[i], l.r, l.k ?? 1.24, l.fx ?? (l.dx ?? 0) * M, l.dy ?? 0, q);
   }).join("");
 
   /* النصّ */
@@ -58,7 +58,7 @@ export function compose(o, shots, icon, lang) {
     (icon.html ?? ((st) => `<img src="${icon.src}" alt="" style="${st}">`))(css({ width: 72, height: 72, borderRadius: 17, display: "block", boxShadow: `0 0 0 1.5px ${dark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.06)"}, 0 10px 24px ${alpha(sh, 0.28)}` })) +
     div({ fontSize: 36, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }, esc(name)));
   const lines = div({ fontSize: fs, fontWeight: 700, lineHeight: en ? 1.14 : 1.3, letterSpacing: en ? "-0.02em" : null, whiteSpace: "nowrap" }, one ? `${esc(h1)} <span style="${css(clip)}">${esc(h2)}</span>` : div({}, esc(h1)) + div(clip, esc(h2)));
-  const tail = div({ fontSize: top ? 30 : 31, fontWeight: 500, lineHeight: 1.55, color: alpha(ink, dark ? 0.84 : 0.8), maxWidth: top ? 1000 : 600, textWrap: "balance" }, esc(sub));
+  const tail = div({ fontSize: top ? 30 : 31, fontWeight: 500, lineHeight: 1.55, color: alpha(ink, dark ? 0.84 : 0.8), maxWidth: o.tw ?? (top ? 1000 : 600), textWrap: "balance" }, esc(sub));
   const text = top
     ? at(0, 46, W, 330, { display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center", color: ink, direction: en ? "ltr" : "rtl" }, head + lines + tail)
     : at(X(o.tx ?? 880, 632), 0, 632, H, { display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", gap: 30, color: ink, direction: en ? "ltr" : "rtl" }, head + lines + tail);
