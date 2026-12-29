@@ -131,7 +131,7 @@ export const covers = [
     ar: ["شركة تقنية", "بموقع يشبهها", "الخدمات ودراسات الحالة والوظائف بالعربية والإنجليزية."], en: ["A tech company,", "a site to match", "Services, case studies and careers in Arabic and English."] },
   { n: "Moqawlat", s: work("moqawlat-3", "moqawlat-1"), g: "#1b2263", hot: "#efc27a", w: "bricks", lay: "two", lifts: [{ r: 2, k: 1.2 }, { r: 10, k: 1.2 }],
     ar: ["ديون المقاول", "في دفتر واحد", "عقود وعمّال وقبض وصرف بعدّة عملات، وقفل شهري."], en: ["A contractor's debts,", "in one book", "Contracts, workers and debts in many currencies, closed monthly."] },
-  { n: "Purete", g: "#122347", hot: "#6fd0c4", w: "table", lay: "web", bar: "#eef0f2",
+  { n: "Purete", g: "#122347", hot: "#6fd0c4", w: "table", lay: "web", bar: "#eef0f2", oy: 146, lifts: [{ r: [18, 341, 1164, 40], k: 1.08 }],
     ar: ["كل خدمة", "بقاعدتها", "خدمات Django مستقلّة تتخاطب عبر gRPC خلف NGINX."], en: ["Each service", "owns its data", "Independent Django services talking gRPC behind NGINX."] },
   { n: "AppProof", s: work("appproof-app-1", "appproof-app-3"), g: "#0e2430", hot: "#4be39a", w: "checks", lay: "two", lifts: [{ r: 2, k: 1.2 }],
     ar: ["تطبيقك يجرّبه", "ناس حقيقيون", "المختبِر ينفّذ المهمة ويرفع تقريره، والمدّة مقيسة."], en: ["Your app, tried", "by real people", "Testers do the task and file a report; usage time is measured."] },
@@ -151,7 +151,7 @@ export const covers = [
     ar: ["التعليم يُعرض", "بلغتين", "موقع ثابت يُكتب بـ JSX ولا يحمّل React في المتصفّح."], en: ["Learning, shown", "in two languages", "A static site written in JSX that ships no React."] },
   { n: "Minasa", g: "#1e3d6b", hot: "#ff7a6b", w: "answers", lay: "web", bar: "#eef0f2", lifts: [{ r: 1, k: 1.18 }],
     ar: ["اختبار بعدّاد", "وغرفة برقم", "المعلّم يكتب الأسئلة، والطالب يجيب قبل انتهاء الوقت."], en: ["A timed exam", "in a numbered room", "Teachers write questions; students answer against the clock."] },
-  { n: "Library System", g: "#6b2f1d", hot: "#f2c46b", w: "books", lay: "web", bar: "#eef0f2",
+  { n: "Library System", g: "#6b2f1d", hot: "#f2c46b", w: "books", lay: "web", bar: "#2b2b2b", lifts: [{ r: [228, 225, 672, 32], k: 1.24 }],
     ar: ["الكتاب ومن", "استعاره", "برنامج سطح مكتب بـ PyQt للفهرسة والإعارة."], en: ["The book and", "who borrowed it", "A PyQt desktop app for cataloguing and lending."] },
 
   /* ── ألعاب ── */
@@ -231,7 +231,7 @@ export const covers = [
     ar: ["عمرك الآن", "حتى الثانية", "ويوم ميلادك من الأسبوع، وكم بقي على القادم."], en: ["Your age,", "to the second", "The weekday you were born and days to the next one."] },
 
   /* ── البدايات ── */
-  { n: "Discussion Boards", g: "#3178e8", hot: "#ffe08a", w: ["bubbles", { hot: 0 }], lay: "web", bar: "#e9ecef",
+  { n: "Discussion Boards", g: "#3178e8", hot: "#ffe08a", w: ["bubbles", { hot: 0 }], lay: "web", bar: "#e9ecef", lifts: [{ r: [102, 389, 996, 51], k: 1.12 }],
     ar: ["أوّل مشروع", "Django", "منتدى بأقسام ومواضيع وردود تُكتب بـ Markdown."], en: ["The first", "Django project", "A forum with boards, topics and Markdown replies."] },
   { n: "Django Blog", g: "#123d2a", hot: "#a6e8b8", w: "books", lay: "web", bar: "#eef0f2", lifts: [{ r: [112, 492, 978, 46], k: 1.1 }],
     ar: ["لوحة مكتبة", "لا مدوّنة", "طلبات بحالاتها، وصفحة لكل عميل، رغم الاسم."], en: ["A bookshop desk,", "not a blog", "Orders by status and a page per customer, despite the name."] },
