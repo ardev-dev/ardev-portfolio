@@ -137,7 +137,7 @@ export function Deck() {
 
       {mounted && (
         <>
-          <div dir="ltr" className="glass-bar fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full px-2 py-2">
+          <div dir="ltr" className="glass-bar bg-bg-700 fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full px-2 py-2">
             <button
               onClick={() => step(-1)}
               disabled={index === 0}
