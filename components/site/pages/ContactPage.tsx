@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Clock, Copy, Check, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile, socials } from "@/lib/data";
 import { Shell } from "@/components/site/pages/Shell";
 import { Em } from "@/components/site/Em";
@@ -54,14 +54,35 @@ function CopyEmail() {
   );
 }
 
+const riyadhTime = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Riyadh",
+});
+
+/**
+ * الآن في متصفّح الزائر، ويتجدّد مع كل دقيقة.
+ *
+ * الصفحة تُصيَّر وقت البناء، فأيّ وقت يُحسب أثناء التصيير يبقى وقتَ البناء ويخالف ما يحسبه
+ * المتصفّح (خطأ hydration). لذلك يبدأ null في الجهتين ويُضبط بعد الترطيب.
+ */
+function useNow(): Date | null {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setNow(new Date());
+      timer = setTimeout(tick, 60_000 - (Date.now() % 60_000));
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, []);
+  return now;
+}
+
 export function ContactPage() {
   const { t } = useLang();
-  // توقيت الرياض: يخبر الزائر متى يتوقّع ردّاً بدل وعد مبهم.
-  const localTime = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Asia/Riyadh",
-  }).format(new Date());
+  const now = useNow();
 
   return (
     <Shell>
@@ -108,7 +129,8 @@ export function ContactPage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock size={13} />
-                <span dir="ltr">{localTime}</span> {t({ en: "local time", ar: "بتوقيتي" })}
+                {/* توقيت الرياض: يخبر الزائر متى يتوقّع ردّاً بدل وعد مبهم. */}
+                <span dir="ltr">{now ? riyadhTime.format(now) : "--:--"}</span> {t({ en: "local time", ar: "بتوقيتي" })}
               </span>
               <span dir="ltr">AST · UTC+3</span>
             </div>
@@ -141,7 +163,7 @@ export function ContactPage() {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 px-2 text-[11px] text-fg-faint">
         <span>
-          © {new Date().getFullYear()} {t(profile.name)}
+          © {now?.getFullYear()} {t(profile.name)}
         </span>
         <span>{t({ en: "Built with Next.js — designed and coded by me.", ar: "بُني بـ Next.js — تصميماً وبرمجةً بيدي." })}</span>
       </div>
