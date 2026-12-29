@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { logEvent } from "firebase/analytics";
 import { initAnalytics } from "@/lib/firebase";
-import { startTracking } from "@/lib/tracker";
+import { isOwnerDevice, startTracking } from "@/lib/tracker";
 import { Consent, type ConsentState } from "@/components/Consent";
 
 /**
@@ -20,6 +20,8 @@ export function Analytics() {
 
   useEffect(() => {
     if (consent !== "granted") return;
+    // جهاز المالك خارج القياس كلّه: كان متتبّعنا يستثنيه و Google Analytics لا.
+    if (isOwnerDevice()) return;
 
     let analytics: Awaited<ReturnType<typeof initAnalytics>> = null;
     let cancelled = false;

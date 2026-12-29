@@ -9,7 +9,7 @@
  * لماذا خادميّاً؟ عنوان IP والموقع الجغرافي والكوكي الآمن لا تتوفّر في المتصفح،
  * وإبقاء الكتابة هنا يسمح بقفل قواعد Firestore تماماً أمام العملاء.
  */
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { promises as dns } from "node:dns";
 import { FieldValue } from "firebase-admin/firestore";
@@ -17,13 +17,19 @@ import { getDb } from "@/lib/firebase-admin";
 import { parseUa } from "@/lib/ua";
 import { ALERT_THRESHOLD, scoreSession } from "@/lib/score";
 import { sendAlert } from "@/lib/alerts";
+import { createLimiter } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BODY = 16_384;
 const VISITOR_COOKIE = "ardev_vid";
+const MAX_SESSION_MS = 24 * 60 * 60 * 1000;
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 400; // ~13 شهراً (سقف Chrome للكوكيز)
+
+// أسخى بكثير من زائر حقيقي (نبضة كل دقيقة)، ويتّسع لمكتب كامل خلف عنوان واحد.
+const allowRequest = createLimiter(60, 60_000);
+const allowStart = createLimiter(40, 10 * 60_000);
 
 type Action = "start" | "beat" | "end" | "event";
 
@@ -57,6 +63,31 @@ function geoFrom(h: Headers) {
     timezone: dec(h.get("x-vercel-ip-timezone")),
     asOrganization: dec(h.get("x-vercel-ip-as-organization")),
   };
+}
+
+/** زمن كل قسم كما يرسله المتصفّح: أقسام معدودة وأرقام فقط، لا كائن حرّ يُخزَّن كما هو. */
+function sectionTimes(v: unknown): Record<string, number> | undefined {
+  if (typeof v !== "object" || !v || Array.isArray(v)) return undefined;
+  const out: Record<string, number> = {};
+  for (const [k, ms] of Object.entries(v).slice(0, 20)) {
+    const t = n(ms, MAX_SESSION_MS);
+    if (t !== undefined) out[key(k)] = t;
+  }
+  return out;
+}
+
+/**
+ * هل الطلب من صفحات الموقع نفسه؟ المتصفّح يرسل Origin مع كل POST (ومنه
+ * sendBeacon) ولا تستطيع صفحة أخرى تزويره. السكربت يستطيع، ولذلك السقف بعده.
+ */
+function sameOrigin(h: Headers): boolean {
+  const origin = h.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host === h.get("host");
+  } catch {
+    return false;
+  }
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -157,6 +188,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  // قبل أيّ قراءة من القاعدة: الطلب المرفوض لا يكلّف شيئاً.
+  if (!sameOrigin(req.headers)) return new NextResponse(null, { status: 403 });
+  if (!allowRequest(clientIp(req.headers))) return new NextResponse(null, { status: 429 });
+
   const db = getDb();
   if (!db) return new NextResponse(null, { status: 204 }); // لا اعتماديّات → تجاهل بصمت
 
@@ -197,6 +232,7 @@ export async function POST(req: Request) {
   const ua = h.get("user-agent") ?? "";
   const info = parseUa(ua);
   const ip = clientIp(h);
+  if (action === "start" && !allowStart(ip)) return new NextResponse(null, { status: 429 });
   const geo = geoFrom(h);
   const now = FieldValue.serverTimestamp();
   const doc = db.collection("visits").doc(sessionId);
@@ -235,9 +271,9 @@ export async function POST(req: Request) {
     // مقاييس تراكميّة يرسلها العميل مع كل نبضة (نأخذها كما هي لتفادي ازدواج الجمع).
     const live = {
       lastSeenAt: now,
-      durationMs: n(body.durationMs),
-      activeMs: n(body.activeMs),
-      idleMs: n(body.idleMs),
+      durationMs: n(body.durationMs, MAX_SESSION_MS),
+      activeMs: n(body.activeMs, MAX_SESSION_MS),
+      idleMs: n(body.idleMs, MAX_SESSION_MS),
       pageViews: n(body.pageViews, 10_000),
       maxScrollPct: n(body.maxScrollPct, 100),
       clicks: n(body.clicks, 100_000),
@@ -248,7 +284,7 @@ export async function POST(req: Request) {
       sectionsSeen: Array.isArray(body.sectionsSeen)
         ? (body.sectionsSeen as unknown[]).slice(0, 20).map((v) => s(v, 40)).filter(Boolean)
         : undefined,
-      sectionTimeMs: typeof body.sectionTimeMs === "object" && body.sectionTimeMs ? body.sectionTimeMs : undefined,
+      sectionTimeMs: sectionTimes(body.sectionTimeMs),
       siteLang: s(body.siteLang, 8),
       // Core Web Vitals من زائر حقيقي — أدقّ من أي قياس مخبري.
       lcpMs: n(body.lcpMs, 600_000),
@@ -260,7 +296,8 @@ export async function POST(req: Request) {
 
     // عكس DNS يُحسب مرّة ويُستعمل مرّتين: للتخزين ولتقرير «آليّ أم بشر».
     const rdnsHost = await reverseDns(ip);
-    const automated = !!rdnsHost && DATACENTER_RDNS.test(rdnsHost);
+    // الوكيل **أو** الشبكة: أيّهما دلّ كفى. وهو الحكم الوحيد: للوثيقة وللعدّادات اليوميّة وللتنبيه.
+    const isBot = info.isBot || (!!rdnsHost && DATACENTER_RDNS.test(rdnsHost));
 
     if (action === "start") {
       await doc.set(
@@ -282,8 +319,7 @@ export async function POST(req: Request) {
           osVersion: info.osVersion,
           engine: info.engine,
           deviceType: info.deviceType,
-          // الوكيل **أو** الشبكة: أيّهما دلّ كفى.
-          isBot: info.isBot || automated,
+          isBot,
           // ── تلميحات العميل ──
           screen: s(body.screen, 24),
           viewport: s(body.viewport, 24),
@@ -340,7 +376,7 @@ export async function POST(req: Request) {
           lastBrowser: info.browser,
           lastOs: info.os,
           lastReferrerHost: s(body.referrerHost, 120) ?? null,
-          isBot: info.isBot || automated,
+          isBot,
           // آخر لمسة: من أين عاد هذه المرّة.
           lastTouch: {
             referrerHost: s(body.referrerHost, 120) ?? "direct",
@@ -364,7 +400,7 @@ export async function POST(req: Request) {
       );
 
       // عدّادات يوميّة جاهزة للقراءة بلا مسح كامل للمجموعة.
-      if (!info.isBot) {
+      if (!isBot) {
         batch.set(
           db.collection("stats").doc(`daily_${today()}`),
           {
@@ -390,8 +426,8 @@ export async function POST(req: Request) {
       // نبضة أو إغلاق: set(merge) يمنع الفشل لو ضاعت رسالة البداية.
       await doc.set({ ...live, ...foldEvents() }, { merge: true });
 
-      if (action === "end" && !info.isBot) {
-        const active = n(body.activeMs) ?? 0;
+      if (action === "end" && !isBot) {
+        const active = live.activeMs ?? 0;
 
         /**
          * التقييم يُحسب هنا لا في اللوحة فقط، لأنّ التنبيه يعتمد عليه — واللوحة
@@ -418,17 +454,20 @@ export async function POST(req: Request) {
         // التنبيه مرّة واحدة لكل جلسة — alerted يمنع التكرار لو وصل end مرّتين.
         if (score.total >= ALERT_THRESHOLD && !d.alerted) {
           batch.set(doc, { alerted: true }, { merge: true });
-          void sendAlert({
-            score: score.total,
-            reasons: score.reasons,
-            city: geo.city,
-            country: geo.country,
-            org: (d.rdns as string | undefined) ?? geo.asOrganization,
-            referrer: d.referrerHost as string | undefined,
-            device: `${info.deviceType} · ${info.browser}`,
-            activeMs: active,
-            sessionId,
-          });
+          // ⚠️ after لا void: الخادم يُجمَّد فور الردّ، فالوعد المتروك قد لا يكتمل ولا يصل التنبيه.
+          after(() =>
+            sendAlert({
+              score: score.total,
+              reasons: score.reasons,
+              city: geo.city,
+              country: geo.country,
+              org: (d.rdns as string | undefined) ?? geo.asOrganization,
+              referrer: d.referrerHost as string | undefined,
+              device: `${info.deviceType} · ${info.browser}`,
+              activeMs: active,
+              sessionId,
+            })
+          );
         }
         batch.set(
           db.collection("visitors").doc(owner),

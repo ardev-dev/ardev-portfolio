@@ -37,7 +37,16 @@ export function scoreSession(v: Scorable): ScoreBreakdown {
   add(Math.round(((v.maxScrollPct ?? 0) / 100) * 15), `تمرير ${v.maxScrollPct ?? 0}%`);
   add(Math.min((v.sectionsSeen?.length ?? 0) * 3, 10), `${v.sectionsSeen?.length ?? 0} أقسام`);
 
-  if (e.contact_email) add(25, "نقر البريد");
+  // قنوات التواصل المباشر نيّة واحدة: من نقر البريد وواتساب معاً لا يُحتسب مرّتين.
+  const contact = [
+    e.contact_email && "البريد",
+    e.contact_whatsapp && "واتساب",
+    e.contact_phone && "الهاتف",
+    e.contact_telegram && "تيليجرام",
+  ].filter(Boolean);
+  if (contact.length) add(25, `نقر ${contact.join(" و")}`);
+  if (e.cv_open) add(25, "فتح السيرة");
+  if (e.contact_linkedin) add(15, "زار LinkedIn");
   if (e.outbound_click) add(10, "زار روابطك الخارجيّة");
   if (e.copy) add(5, "نسخ نصّاً");
   if (v.returning) add(10, "زائر عائد");

@@ -15,7 +15,9 @@ const ENDPOINT = "/api/track";
 const HEARTBEAT_MS = 60_000;
 const IDLE_AFTER_MS = 60_000; // بلا تفاعل → يُحتسب خاملاً
 // سقف صلب يمنع أي جلسة شاذّة من التهام حصّة الكتابة اليوميّة.
-const MAX_WRITES_PER_SESSION = 12;
+// ⚠️ يسري على النبضات وحدها. كان يشمل رسالة الإغلاق، والتقييم والتنبيه يُحسبان
+// عندها: فكانت أطول الجلسات (أكثر الزوّار اهتماماً) هي وحدها التي لا تُقيَّم.
+const MAX_BEATS_PER_SESSION = 12;
 const MAX_EVENTS_PER_SESSION = 40;
 
 type Payload = Record<string, unknown>;
@@ -33,10 +35,7 @@ function sessionId(): string {
   }
 }
 
-let writes = 0;
-
 function send(payload: Payload, beacon = false): void {
-  if (writes++ >= MAX_WRITES_PER_SESSION) return;
   const body = JSON.stringify(payload);
   // sendBeacon يبقى في الطابور بعد إغلاق الصفحة؛ fetch لا يضمن ذلك.
   if (beacon && navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "application/json" }))) return;
@@ -262,9 +261,16 @@ export function startTracking(onEvent?: (name: string, params: Record<string, un
   };
 
   // ── النبضات ──
-  const beat = setInterval(() => {
-    if (!visible || !dirty) return; // تبويب مخفيّ أو بلا جديد → لا كتابة
+  let beats = 0;
+  const sendBeat = () => {
+    // ⚠️ الفحص **قبل** metrics(): هي تُفرغ طابور الأحداث، فلو استُدعيت ثم أُسقط
+    // الإرسال لضاعت الأحداث (كفتح السيرة). هكذا تبقى حتى رسالة الإغلاق.
+    if (!dirty || beats >= MAX_BEATS_PER_SESSION) return;
+    beats++;
     send({ action: "beat", ...metrics() });
+  };
+  const beat = setInterval(() => {
+    if (visible) sendBeat(); // تبويب مخفيّ أو بلا جديد → لا كتابة
   }, HEARTBEAT_MS);
 
   // ── الإشارات ──
@@ -332,7 +338,7 @@ export function startTracking(onEvent?: (name: string, params: Record<string, un
     if (!nowVisible) {
       counts.blurCount++;
       // نحفظ التقدّم قبل احتمال عدم العودة — لكن فقط إن كان هناك ما يُحفظ.
-      if (dirty) send({ action: "beat", ...metrics() });
+      sendBeat();
     } else {
       lastInteraction = Date.now();
     }

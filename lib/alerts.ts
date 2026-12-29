@@ -41,18 +41,19 @@ export async function sendAlert(a: AlertInput): Promise<"webhook" | "email" | "n
     // Slack / Discord / n8n — أي رابط يقبل POST بـ JSON.
     const hook = process.env.ALERT_WEBHOOK_URL;
     if (hook) {
-      await fetch(hook, {
+      const res = await fetch(hook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, content: text }), // content لِـ Discord، text لِـ Slack
       });
+      if (!res.ok) throw new Error(`webhook ${res.status}`);
       return "webhook";
     }
 
     const key = process.env.RESEND_API_KEY;
     const to = process.env.ALERT_EMAIL;
     if (key && to) {
-      await fetch("https://api.resend.com/emails", {
+      const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -62,8 +63,10 @@ export async function sendAlert(a: AlertInput): Promise<"webhook" | "email" | "n
           text,
         }),
       });
+      if (!res.ok) throw new Error(`resend ${res.status}`);
       return "email";
     }
+    console.warn("[alert] لا قناة مضبوطة: ALERT_WEBHOOK_URL، أو RESEND_API_KEY مع ALERT_EMAIL.");
   } catch (err) {
     console.error("[alert] تعذّر الإرسال:", err);
   }
