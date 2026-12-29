@@ -19,26 +19,6 @@ Built with **Next.js 16 · React 19 · TypeScript · Tailwind CSS · Framer Moti
 صور المشاريع حقيقيّة: لقطات App Store عبر واجهة iTunes lookup، ولقطات المواقع
 الحيّة بـ Chrome headless — في `public/apps/`.
 
-### أغلفة المشاريع
-
-لكل مشروع غلاف بالعربية وآخر بالإنجليزية في `public/covers/`، تُولَّد من `design/covers/`:
-القرار التصميمي لكل مشروع (الأرضية، العالَم، القطعة المرفوعة، الجملة) في `covers.mjs`،
-والتكوين في `compose.mjs`، والخلفيات في `worlds.mjs`. المُصمَّم هو الأرضية والطباعة فقط؛
-الشاشات لقطات حقيقية كما هي.
-
-ومن له صور ترويجية جاهزة في مستودعه يُبنى غلافه منها، فإن تغيّرت هناك نُسخت إلى `design/covers/src/`:
-مسكني من `store/mockups` (الشاشة وخريطة الشوارع)، وسويترا من `store/assets/screenshots` وقطعها
-المتّجهة في `tool/design`، ولينكاتي من `store/assets/screenshots`، وMikroTik من `store_assets/mockup.png`.
-
-```bash
-node design/covers/build.mjs                  # كل الأغلفة باللغتين
-node design/covers/build.mjs abber wisal      # مشاريع بعينها
-node design/covers/build.mjs abber --draft    # مسوّدة للمراجعة
-```
-
-يحتاج `playwright` مثبّتاً على الجهاز. ويكتب البناء `lib/covers.json` الذي يقرأه الموقع؛
-ومشروعٌ بلا غلاف يعرض لقطاته كما كان.
-
 ## Develop
 
 ```bash

@@ -9,8 +9,6 @@ import { Em } from "@/components/site/Em";
 import { useDeck } from "@/components/site/DeckContext";
 import { brandOf, Logo, type Brand } from "@/components/site/work/brand";
 import { Mockup } from "@/components/site/work/Mockup";
-import { ProjectCover } from "@/components/site/work/ProjectCover";
-import { projectCover } from "@/lib/covers";
 import { useLang } from "@/components/LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -69,11 +67,9 @@ function rank(work: Work, brand: Brand, order: number) {
  * كانت الصفحة فهرساً نصّياً طويلاً يُمرَّر؛ صارت نافذة تعرض مشروعاً واحداً في
  * كل مرّة بتصميمه، وتحتها شريط يضمّ كل المشاريع للقفز إلى أيٍّ منها.
  *
- * لكل مشروع غلاف مُصمَّم بلغة الزائر (design/covers ← public/covers)، يملأ نصف النافذة.
- *
- * ⚠️ **لا واجهة مُتخيَّلة.** المُصمَّم في الغلاف أرضيته وعالَمه وجملته؛ أمّا الشاشات فلقطات
- * حقيقية كما هي. ومشروعٌ أُضيف بلا غلاف يعرض لقطاته، ثم بانر هويته إن لم تكن له لقطات —
- * لا شاشةً نموذجية قد توحي بأنّ التطبيق نفسه وهميّ. التفصيل في components/site/work/Mockup.tsx.
+ * ⚠️ **لا واجهة مُتخيَّلة.** المشروع الذي له لقطات حقيقية يعرضها كما هي. والذي ليس
+ * له يعرض بانر منتج بهويته (شعاره واسمه ووصفه وتقنياته) — لا شاشةً نموذجية قد
+ * توحي للزائر بأنّ التطبيق نفسه وهميّ. التفصيل في components/site/work/Mockup.tsx.
  */
 export function SystemsPage() {
   const { t, lang } = useLang();
@@ -97,7 +93,6 @@ export function SystemsPage() {
   const [hover, setHover] = useState(false);
   const active = pages[index]?.id === "work";
   const cur = slides[i]!;
-  const cover = projectCover(cur.work.name, lang);
 
   const go = useCallback((next: number) => setI(((next % total) + total) % total), [total]);
   const step = useCallback((d: number) => setI((c) => (((c + d) % total) + total) % total), [total]);
@@ -109,15 +104,6 @@ export function SystemsPage() {
     const hit = slides.find((s) => s.work.name.toLowerCase().startsWith(q));
     if (hit) setI(hit.n);
   }, [slides]);
-
-  // غلافا المشروعين المجاورين يُحمَّلان سلفاً، فالانتقال إليهما بلا انتظار.
-  useEffect(() => {
-    if (!active) return;
-    for (const d of [1, -1]) {
-      const c = projectCover(slides[(i + d + total) % total]!.work.name, lang);
-      if (c) new Image().src = c.src;
-    }
-  }, [active, i, lang, slides, total]);
 
   // الأسهم الأفقية للعرض؛ الرأسية تبقى لقلب صفحات الموقع (Deck).
   useEffect(() => {
@@ -231,22 +217,14 @@ export function SystemsPage() {
         </div>
 
         {/* الشريحة */}
-        {/*
-          عمود الغلاف بنسبة 16:10 من ارتفاعه ما وسعته النافذة: فالغلاف يظهر كاملاً على الشاشات
-          المعتادة، ولا يُقصّ منه إلا القليل على القصيرة جداً أو العالية جداً.
-        */}
-        <div
-          className="grid grid-cols-[minmax(0,1fr)] items-stretch lg:grid-cols-[minmax(0,1fr)_clamp(50%,calc(var(--stage)*1.6),64%)]"
-          style={{ "--stage": "clamp(340px, calc(100dvh - 29rem), 600px)" } as React.CSSProperties}
-        >
+        <div className="grid grid-cols-[minmax(0,1fr)] items-stretch lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]">
           <div
             key={`info-${i}`}
             className="order-2 flex min-w-0 flex-col justify-center px-6 py-6 [container-type:inline-size] sm:px-9 lg:order-1 lg:py-8"
             style={reduce ? undefined : { animation: `rise-in 0.6s ${EASE} both` }}
           >
             <div className="flex items-center gap-3.5">
-              {/* الشعار في الغلاف بجوار الاسم، فلا يتكرّر هنا. */}
-              {!cover && <Logo work={cur.work} brand={cur.brand} size={52} className="shadow-lift" />}
+              <Logo work={cur.work} brand={cur.brand} size={52} className="shadow-lift" />
               <div className="min-w-0">
                 <h3 className="truncate font-display text-h2 text-ink">{name(cur.work)}</h3>
                 <p className="mt-0.5 font-mono text-[11px] text-fg-faint" dir="ltr">
@@ -300,19 +278,11 @@ export function SystemsPage() {
 
           <div
             key={`stage-${i}`}
-            className={cn(
-              "relative order-1 min-w-0 lg:order-2",
-              cover
-                ? "aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[var(--stage)]"
-                : "h-[clamp(250px,42dvh,380px)] px-5 pt-6 sm:px-8 lg:h-[var(--stage)] lg:py-7"
-            )}
+            className="relative order-1 h-[clamp(250px,42dvh,380px)] min-w-0 px-5 pt-6 sm:px-8 lg:order-2 lg:h-[clamp(300px,calc(100dvh-29rem),600px)] lg:py-7"
             style={reduce ? undefined : { animation: "blur-in 0.65s ease both" }}
           >
-            {cover ? (
-              <ProjectCover cover={cover} eager={active} />
-            ) : (
-              <Stage work={cur.work} brand={cur.brand} title={name(cur.work)} ar={rtl} group={t(cur.group.title)} />
-            )}
+            <Stage work={cur.work} brand={cur.brand} title={name(cur.work)} ar={rtl} group={t(cur.group.title)} />
+
           </div>
         </div>
 
@@ -378,7 +348,7 @@ function CtrlButton({ label, onClick, children }: { label: string; onClick: () =
   );
 }
 
-/** منصّة العرض لمشروعٍ لم يُصمَّم غلافه بعد: لقطات التطبيق، أو لقطة الموقع، أو بانر المنتج لمن لا لقطات له. */
+/** منصّة العرض: لقطات التطبيق، أو لقطة الموقع، أو بانر المنتج لمن لا لقطات له. */
 function Stage({ work, brand, title, ar, group }: { work: Work; brand: Brand; title: string; ar: boolean; group: string }) {
   if (work.shots?.length) return <Shots shots={work.shots} title={title} watch={work.device === "watch"} />;
   if (work.cover) return <Cover src={work.cover} title={title} host={work.href?.replace(/^https?:\/\//, "")} />;
