@@ -46,7 +46,7 @@ export function Consent({ onChange }: { onChange: (state: ConsentState) => void 
       role="dialog"
       aria-live="polite"
       aria-label={t({ en: "Privacy", ar: "الخصوصية" })}
-      className="fixed bottom-20 z-[60] mx-4 max-w-[330px] sm:bottom-4 glass bg-bg-700 rounded-3xl p-4 ltr:left-4 rtl:right-4"
+      className="fixed bottom-20 z-60 mx-4 max-w-[330px] sm:bottom-4 glass bg-bg-700 rounded-3xl p-4 ltr:left-4 rtl:right-4"
     >
       <p className="text-[12.5px] leading-relaxed text-fg">
         {t({

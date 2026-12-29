@@ -255,7 +255,7 @@ export default function Dashboard() {
       {/* ① الحكم */}
       <section
         className={`relative mt-6 overflow-hidden rounded-2xl border border-line bg-bg-800/60 p-5 shadow-card
-          before:absolute before:inset-y-0 before:end-0 before:w-[3px] ${toneBar}`}
+          before:absolute before:inset-y-0 before:inset-e-0 before:w-[3px] ${toneBar}`}
       >
         <p className="text-[17px] font-medium leading-[1.85] text-ink">{v.line}</p>
       </section>

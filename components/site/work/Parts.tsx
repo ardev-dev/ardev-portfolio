@@ -45,7 +45,7 @@ export function Parts({ parts }: { parts: Part[] }) {
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.icon} alt="" width={38} height={38} className="h-[38px] w-[38px] rounded-[10px] border border-white/15" />
-                  <span className="absolute -bottom-1 -end-1 grid h-[18px] w-[18px] place-items-center rounded-full border border-white/25 bg-[#15171c] text-white">
+                  <span className="absolute -bottom-1 -inset-e-1 grid h-[18px] w-[18px] place-items-center rounded-full border border-white/25 bg-[#15171c] text-white">
                     <Icon size={10} strokeWidth={2.2} aria-hidden />
                   </span>
                 </>

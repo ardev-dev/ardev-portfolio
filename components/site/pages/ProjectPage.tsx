@@ -45,7 +45,7 @@ function BrowserShot({ src, alt, host }: { src: string; alt: string; host?: stri
           </span>
         )}
       </div>
-      <div className="relative aspect-[16/10]">
+      <div className="relative aspect-16/10">
         <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 100vw, 640px" className="object-cover object-top" />
       </div>
     </div>
@@ -142,7 +142,7 @@ export function ProjectPage({ p, index, total }: { p: Project; index: number; to
               host={(p.links.find((l) => !/apple\.com|google\.com/.test(l.href)) ?? p.links[0])?.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             />
           ) : (
-            <div className="card grid aspect-[16/10] place-items-center rounded-xl">
+            <div className="card grid aspect-16/10 place-items-center rounded-xl">
               <span className="font-serif text-5xl italic text-fg-faint">{p.name}</span>
             </div>
           )}

@@ -48,7 +48,7 @@ export function Nav() {
                 {i === index && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-white/[0.16] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
+                    className="absolute inset-0 rounded-full bg-white/16 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -106,7 +106,7 @@ export function Nav() {
                 }}
                 className={cn(
                   "rounded-xl px-3 py-2.5 text-start text-[13px] transition-colors",
-                  i === index ? "bg-white/[0.08] text-ink" : "text-fg hover:bg-white/[0.05] hover:text-ink"
+                  i === index ? "bg-white/8 text-ink" : "text-fg hover:bg-white/5 hover:text-ink"
                 )}
               >
                 {t(p.label)}

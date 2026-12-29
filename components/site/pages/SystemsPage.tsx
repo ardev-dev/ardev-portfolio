@@ -156,7 +156,7 @@ export function SystemsPage() {
   const Next = rtl ? ArrowLeft : ArrowRight;
 
   return (
-    <Shell wide className="!justify-start gap-5 lg:!justify-center">
+    <Shell wide className="justify-start! gap-5 lg:justify-center!">
       <header className="anim flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <h2 className="font-display text-display text-ink">
           {t({ en: "Everything", ar: "كل ما" })} <Em>{t({ en: "shipped", ar: "بنيتُه" })}</Em>
@@ -218,7 +218,7 @@ export function SystemsPage() {
         <div className="grid grid-cols-[minmax(0,1fr)] items-stretch lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]">
           <div
             key={`info-${i}`}
-            className="order-2 flex min-h-[420px] min-w-0 flex-col justify-center px-6 py-6 [container-type:inline-size] sm:px-9 lg:order-1 lg:min-h-[370px]"
+            className="order-2 flex min-h-[420px] min-w-0 flex-col justify-center px-6 py-6 @container sm:px-9 lg:order-1 lg:min-h-[370px]"
             style={reduce ? undefined : { animation: `rise-in 0.6s ${EASE} both` }}
           >
             <div className="flex items-center gap-3.5">
@@ -289,7 +289,7 @@ export function SystemsPage() {
         </div>
 
         {/* تقدّم الشريحة — انتهاؤه هو ما ينقل إلى التالية */}
-        <div className="h-[2px] bg-white/[0.06]" aria-hidden>
+        <div className="h-[2px] bg-white/6" aria-hidden>
           {running && (
             <div
               key={i}
@@ -310,7 +310,7 @@ export function SystemsPage() {
         style={{ "--d": "0.16s" } as React.CSSProperties}
         aria-label={t({ en: "Projects", ar: "المشاريع" })}
       >
-        <div ref={rail} className="mask-fade-x flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={rail} className="mask-fade-x flex gap-2 overflow-x-auto pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden">
           {slides.map((s) => {
             const on = s.n === i;
             return (
@@ -323,7 +323,7 @@ export function SystemsPage() {
                   "flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[12.5px] transition-colors",
                   on
                     ? "border-white/35 bg-white/[0.14] text-ink"
-                    : "border-white/[0.09] bg-white/[0.03] text-fg-muted hover:border-white/20 hover:text-ink"
+                    : "border-white/9 bg-white/3 text-fg-muted hover:border-white/20 hover:text-ink"
                 )}
               >
                 <Logo work={s.work} brand={s.brand} size={18} />
@@ -375,7 +375,7 @@ function Shots({ shots, title }: { shots: string[]; title: string }) {
               "w-auto rounded-[18px] border border-white/15 bg-black/40 object-contain shadow-lift sm:rounded-[22px]",
               mid ? "z-10 h-full" : "h-[82%]",
               !fan && k > 0 && "ms-4",
-              fan && k === 0 && "-me-12 -rotate-[5deg] sm:-me-8",
+              fan && k === 0 && "-me-12 rotate-[-5deg] sm:-me-8",
               fan && k === 2 && "-ms-12 rotate-[5deg] sm:-ms-8"
             )}
           />

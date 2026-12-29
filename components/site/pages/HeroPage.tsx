@@ -70,7 +70,7 @@ export function HeroPage() {
 
               {/* بطاقة الحقائق: قراءة سريعة لمن لا يقرأ الفقرات */}
               <dl
-                className="anim divide-y divide-white/[0.07] self-start rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-1"
+                className="anim divide-y divide-white/[0.07] self-start rounded-2xl border border-white/8 bg-white/3 px-5 py-1"
                 style={{ "--d": "0.62s" } as React.CSSProperties}
               >
                 {profile.facts.map((f) => (

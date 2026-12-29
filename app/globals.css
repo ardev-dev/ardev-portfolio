@@ -1,6 +1,152 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* inline: أسماء متغيّرات next/font هي نفسها أسماء الرموز، فبلا inline يشير المتغيّر إلى نفسه. */
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: var(--font-cairo), Cairo, Tajawal, sans-serif;
+}
+
+@theme {
+  --color-bg-600: #1e1e1e;
+  --color-bg-700: #161616;
+  --color-bg-800: #101010;
+  --color-bg-900: #0a0a0a;
+  --color-bg: #0a0a0a;
+
+  --color-ink: #f7f6f4;
+
+  --color-fg: #c2bfb9;
+  --color-fg-muted: #9b9891;
+  --color-fg-faint: #7e7a73;
+
+  --color-accent: #e8e6e1;
+  --color-accent-soft: rgba(255, 255, 255, 0.07);
+  --color-accent-warm: #c9c3b6;
+  --color-accent-dim: #8f8b83;
+
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  --text-mega: clamp(2.5rem, 7.2vw, 6rem);
+  --text-mega--line-height: 0.98;
+  --text-mega--letter-spacing: -0.042em;
+  --text-mega--font-weight: 600;
+  --text-display: clamp(1.9rem, 4.6vw, 3.4rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.034em;
+  --text-display--font-weight: 600;
+  --text-h2: clamp(1.4rem, 3vw, 2rem);
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.024em;
+  --text-h2--font-weight: 600;
+
+  --radius-xl: 0.85rem;
+  --radius-2xl: 1.1rem;
+  --radius-3xl: 1.6rem;
+  --radius-4xl: 2rem;
+
+  --shadow-card:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.045),
+    0 12px 40px -18px rgba(0, 0, 0, 0.9);
+  --shadow-lift:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 30px 70px -24px rgba(0, 0, 0, 0.95);
+  --shadow-glow: 0 0 90px -20px rgba(255, 255, 255, 0.22);
+  --shadow-btn:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 10px 30px -12px rgba(0, 0, 0, 0.9);
+  --shadow-window:
+    0 60px 140px -40px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --background-image-accent-grad: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #d9d6d0 48%,
+    #8b8781 100%
+  );
+  --background-image-accent-grad-soft: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.02)
+  );
+  --background-image-card-grad: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.012)
+  );
+  --background-image-grid:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-shine: shine 7s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll-cue: scroll-cue 2.2s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes shine {
+    from {
+      background-position: 200% center;
+    }
+    to {
+      background-position: -200% center;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  /* Tailwind 4 أزال مؤشّر اليد الافتراضي عن الأزرار. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
   --bg: #0a0a0a;

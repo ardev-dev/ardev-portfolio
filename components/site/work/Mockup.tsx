@@ -49,7 +49,7 @@ function Banner({ c }: { c: Ctx }) {
   return (
     <div className="grid h-full place-items-center">
       <div
-        className={cn("relative aspect-[16/10] max-h-full w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/15 shadow-lift", c.ar && "font-arabic")}
+        className={cn("relative aspect-16/10 max-h-full w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/15 shadow-lift", c.ar && "font-arabic")}
         style={{
           containerType: "size",
           background: `linear-gradient(135deg, hsl(${h} 62% 30%) 0%, hsl(${h + 26} 58% 17%) 52%, hsl(${h + 48} 52% 9%) 100%)`,
@@ -138,7 +138,7 @@ function Banner({ c }: { c: Ctx }) {
 function Win({ children }: { children: ReactNode }) {
   return (
     <div className="grid h-full place-items-center">
-      <div className="window flex aspect-[16/10] max-h-full w-full max-w-[660px] flex-col overflow-hidden rounded-xl" dir="ltr">
+      <div className="window flex aspect-16/10 max-h-full w-full max-w-[660px] flex-col overflow-hidden rounded-xl" dir="ltr">
         <div className="window-bar flex shrink-0 items-center gap-1.5 px-3 py-2">
           <span className="h-2 w-2 rounded-full bg-white/25" />
           <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -172,7 +172,7 @@ function Code({ c }: { c: Ctx }) {
         <span style={{ color: c.a }}>$ </span>
         {cmd}
       </T>
-      <div className="flex min-h-0 flex-1 flex-col justify-center bg-white/[0.04]" style={{ borderRadius: cq(1.6), padding: cq(2.4), gap: cq(1.1) }}>
+      <div className="flex min-h-0 flex-1 flex-col justify-center bg-white/4" style={{ borderRadius: cq(1.6), padding: cq(2.4), gap: cq(1.1) }}>
         {pub ? (
           <>
             <T s={1.8} mono o={0.5}>
@@ -238,7 +238,7 @@ function Pipeline({ c }: { c: Ctx }) {
           </div>
         ))}
       </div>
-      <div className="flex flex-col bg-white/[0.04]" style={{ borderRadius: cq(1.6), padding: cq(2.2), gap: cq(0.9) }}>
+      <div className="flex flex-col bg-white/4" style={{ borderRadius: cq(1.6), padding: cq(2.2), gap: cq(0.9) }}>
         {stages.slice(0, 4).map((s, k) => (
           <T key={s} s={1.7} mono o={k < 2 ? 0.8 : 0.4}>
             <span style={{ color: k < 2 ? c.a : undefined }}>{k < 2 ? "✓" : k === 2 ? "…" : " "}</span> {s}

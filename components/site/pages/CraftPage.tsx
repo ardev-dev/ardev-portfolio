@@ -42,7 +42,7 @@ export function CraftPage() {
               <ul className="mt-3 space-y-2">
                 {r.points.map((pt) => (
                   <li key={pt.en} className="relative ps-4 text-[13px] leading-relaxed text-fg-muted">
-                    <span className="absolute start-0 top-[9px] h-1 w-1 rounded-full bg-fg-faint" />
+                    <span className="absolute inset-s-0 top-[9px] h-1 w-1 rounded-full bg-fg-faint" />
                     {t(pt)}
                   </li>
                 ))}
