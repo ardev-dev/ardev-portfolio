@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { L } from "@/lib/data";
 
-type Lang = "en" | "ar";
+export type Lang = "en" | "ar";
 type Ctx = {
   lang: Lang;
   dir: "ltr" | "rtl";

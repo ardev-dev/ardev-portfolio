@@ -1,0 +1,544 @@
+{
+ "abber": {
+  "bg": "linear-gradient(180deg, #170c26 0%, #3a1b5a 46%, #87486f 80%, #e6a66f 100%)",
+  "ar": "اكتب رؤياك يصلك تعبيرها",
+  "en": "Write your dream, get its meaning"
+ },
+ "wisal": {
+  "bg": "#0b5a36",
+  "ar": "استشارتك تبدأ برسالة",
+  "en": "Advice starts with a message"
+ },
+ "azbah": {
+  "bg": "#ecc48e",
+  "ar": "الطلعة على الكل والحساب واضح",
+  "en": "Share the trip, not the math"
+ },
+ "maskani": {
+  "bg": "#0f3d40",
+  "ar": "البيوت بأسعارها على الخريطة",
+  "en": "Homes with prices, on the map"
+ },
+ "abber-web": {
+  "bg": "#d6c6ee",
+  "top": true,
+  "ar": "رؤياك تُعبَّر من المتصفّح",
+  "en": "Dreams interpreted in the browser"
+ },
+ "abber-admin": {
+  "bg": "#231d6b",
+  "ar": "السوق كلّه في جيب الفريق",
+  "en": "The whole market, in one pocket"
+ },
+ "abber-watch": {
+  "bg": "linear-gradient(180deg, #120a1f 0%, #2b1546 62%, #5a2f63 100%)",
+  "ar": "الطلب الجديد على معصمك",
+  "en": "New requests on your wrist"
+ },
+ "abber-blog": {
+  "bg": "#f2dfb4",
+  "ar": "مقالات الرؤى تُقرأ بلا اتصال",
+  "en": "Dream articles that read offline"
+ },
+ "manam": {
+  "bg": "#4f3ad6",
+  "ar": "منامك له من يعبّره",
+  "en": "Your dream has an interpreter"
+ },
+ "wisal-web": {
+  "bg": "#d9f2e2",
+  "top": true,
+  "ar": "رابط واحد يعرف جهازك",
+  "en": "One link that knows your phone"
+ },
+ "wisal-admin": {
+  "bg": "#8edcb5",
+  "ar": "كل طلب تحت نظر الفريق",
+  "en": "Every order, under review"
+ },
+ "building-planner": {
+  "bg": "#1b4fa8",
+  "ar": "من أبعاد الأرض إلى بيت بكلفته",
+  "en": "From plot size to a priced home"
+ },
+ "maskani-admin": {
+  "bg": "#f5ae3d",
+  "ar": "نبض السوق أمام المشرف",
+  "en": "The market's pulse, for its admins"
+ },
+ "dalal": {
+  "bg": "#22402f",
+  "ar": "سوق عقارات في خطوته الأولى",
+  "en": "A property market, at step one"
+ },
+ "wasselak": {
+  "bg": "#e0192f",
+  "ar": "مطاعم الحيّ على بابك",
+  "en": "The neighbourhood, at your door"
+ },
+ "wasselak-captain": {
+  "bg": "#24252c",
+  "ar": "عرض الطلب يصل بالصوت",
+  "en": "Offers arrive with a sound"
+ },
+ "wasselak-business": {
+  "bg": "#fbd3cd",
+  "ar": "المطبخ يعرف قبل أن يُسأل",
+  "en": "The kitchen knows before you ask"
+ },
+ "wasselak-employee": {
+  "bg": "#7d0f1e",
+  "ar": "المدينة كلّها في قائمة واحدة",
+  "en": "The whole city in one queue"
+ },
+ "wasselak-admin": {
+  "bg": "#f1e4d2",
+  "ar": "الفرع بمحافظه ومندوبيه",
+  "en": "The branch, its wallets and riders"
+ },
+ "wasselak-core": {
+  "bg": "#b3122a",
+  "top": true,
+  "ar": "خادم واحد لخمسة تطبيقات",
+  "en": "One server, five apps"
+ },
+ "truckgo": {
+  "bg": "#17695a",
+  "ar": "شحنتك والسائقون يعرضون",
+  "en": "Your load, drivers bid on it"
+ },
+ "truckgo-driver": {
+  "bg": "#f7a823",
+  "ar": "الشحنات القريبة على خريطتك",
+  "en": "Nearby loads, on your map"
+ },
+ "truckgo-web": {
+  "bg": "#0e4a40",
+  "top": true,
+  "ar": "ما خلف الشاحنة من خادم",
+  "en": "The server behind the trucks"
+ },
+ "mapbox-app": {
+  "bg": "#efe6d2",
+  "ar": "من هنا إلى هناك والمسار مرسوم",
+  "en": "From here to there, already drawn"
+ },
+ "mawsil": {
+  "bg": "#ff5a1f",
+  "ar": "الطبق الرائج إلى سلّتك",
+  "en": "Trending dishes, straight to cart"
+ },
+ "dbcargo": {
+  "bg": "#17357a",
+  "ar": "تذكرتك وشحنتك في رحلة واحدة",
+  "en": "Ticket and cargo, one journey"
+ },
+ "shipperit": {
+  "bg": "#e4f2ea",
+  "ar": "أرسلها جوًّا أو برًّا أو بحرًا",
+  "en": "Send it by air, land or sea"
+ },
+ "kushak": {
+  "bg": "#f7c65b",
+  "ar": "حساب الكشك قبل إغلاقه",
+  "en": "Close the kiosk, books are done"
+ },
+ "alminshar": {
+  "bg": "#33221a",
+  "ar": "دفتر المنشرة من الشجرة للدخل",
+  "en": "A sawmill's books, root to branch"
+ },
+ "azbah-admin": {
+  "bg": "#0c1f18",
+  "ar": "المطالبات والسحب بلا انتظار",
+  "en": "Claims and payouts, not left waiting"
+ },
+ "azbah-web": {
+  "bg": "#0f5a40",
+  "top": true,
+  "ar": "الدعوة رابط يفتح التطبيق",
+  "en": "An invite link opens the app"
+ },
+ "ezbh": {
+  "bg": "#d99a5e",
+  "ar": "من هنا بدأت عزبة",
+  "en": "Where Azbah started"
+ },
+ "aleuhda": {
+  "bg": "#101a1f",
+  "ar": "العهدة بحدّها ومن يحملها",
+  "en": "Petty cash, with a limit"
+ },
+ "payment-gateways": {
+  "bg": "#ee6a44",
+  "ar": "كل طرق الدفع بمحوّل لكل بوّابة",
+  "en": "Every way to pay, one adapter each"
+ },
+ "hyperpay-flutter": {
+  "bg": "#0b1440",
+  "ar": "جلسة دفع من شاشة واحدة",
+  "en": "A payment session from one screen"
+ },
+ "wasla": {
+  "bg": "#ff8fb0",
+  "ar": "المجموعة أوّلًا ثم التحدّي",
+  "en": "Join the group, then the quiz"
+ },
+ "social-network": {
+  "bg": "#ff3d68",
+  "ar": "شبكة اجتماعية عند باب الدخول",
+  "en": "A social network at its front door"
+ },
+ "kinglink": {
+  "bg": "#0a8f43",
+  "ar": "مجموعة واتساب على مقاسك",
+  "en": "A WhatsApp group that fits you"
+ },
+ "linkati": {
+  "bg": "#c4f04f",
+  "ar": "رابط الانضمام بعد مراجعة",
+  "en": "Join links, checked first"
+ },
+ "story": {
+  "bg": "#ffd9c4",
+  "ar": "صورتك ومن يتابعك",
+  "en": "Your photo and who follows it"
+ },
+ "blogstory": {
+  "bg": "#1583a8",
+  "ar": "منحتك تبدأ بسؤال",
+  "en": "Scholarships start with a question"
+ },
+ "mogamo3aty": {
+  "bg": "#7ff0a6",
+  "ar": "كل المجموعات في دليل واحد",
+  "en": "Every group in one directory"
+ },
+ "whatsapp-stickers": {
+  "bg": "#c22a45",
+  "ar": "ملصقات عربية بنقرة إلى واتساب",
+  "en": "Arabic stickers, one tap away"
+ },
+ "khashkhash": {
+  "bg": "#2f5b2c",
+  "top": true,
+  "ar": "الخضار بسعره والطلب بواتساب",
+  "en": "Fresh prices, ask on WhatsApp"
+ },
+ "danya": {
+  "bg": "#f4d3dc",
+  "top": true,
+  "ar": "متجر صغير من مرحلة التمرين",
+  "en": "A small shop, built to learn"
+ },
+ "e-commerce": {
+  "bg": "#ffc21f",
+  "top": true,
+  "ar": "السلّة تعمل حتى للزائر",
+  "en": "A cart that works for guests too"
+ },
+ "e-commerce-pro": {
+  "bg": "#0d3d57",
+  "top": true,
+  "ar": "المتجر نفسه وخلفه إدارته",
+  "en": "The same store, now with a back office"
+ },
+ "mateam": {
+  "bg": "#f28a33",
+  "ar": "من القائمة إلى المطبخ",
+  "en": "From the menu to the kitchen"
+ },
+ "wisebuy": {
+  "bg": "#dff0c8",
+  "ar": "أيّ المتجرين أرخص؟",
+  "en": "Which store is cheaper?"
+ },
+ "somow": {
+  "bg": "#5cc4c0",
+  "top": true,
+  "ar": "شركة تقنية بموقع يشبهها",
+  "en": "A tech company, a site to match"
+ },
+ "moqawlat": {
+  "bg": "#1b2263",
+  "ar": "لكل مقاول دفتر لا يخطئ",
+  "en": "For contractors, books that hold"
+ },
+ "purete": {
+  "bg": "#122347",
+  "top": true,
+  "ar": "كل خدمة بقاعدتها",
+  "en": "Each service owns its data"
+ },
+ "appproof": {
+  "bg": "#0e2430",
+  "ar": "تطبيقك يجرّبه ناس حقيقيون",
+  "en": "Your app, tried by real people"
+ },
+ "appproof-web": {
+  "bg": "#c9b3ff",
+  "top": true,
+  "ar": "جودة تطبيقك تقرير كل يوم",
+  "en": "App quality, reported daily"
+ },
+ "mikrotik-manager-pro": {
+  "bg": "#0c2a55",
+  "ar": "شبكتك كلّها من هاتفك",
+  "en": "Your network, from your phone"
+ },
+ "custom-socket-push": {
+  "bg": "#ffcf3f",
+  "ar": "كيف يصل الإشعار؟",
+  "en": "How does a push get here?"
+ },
+ "lumi": {
+  "bg": "#3a2f8c",
+  "ar": "صديق صغير يعلّمك الحروف",
+  "en": "A little friend who teaches letters"
+ },
+ "faheem": {
+  "bg": "#2f8a8c",
+  "top": true,
+  "ar": "التعليم يُعرض بلغتين",
+  "en": "Learning, shown in two languages"
+ },
+ "minasa": {
+  "bg": "#1e3d6b",
+  "top": true,
+  "ar": "اختبار بعدّاد وغرفة برقم",
+  "en": "A timed exam in a numbered room"
+ },
+ "library-system": {
+  "bg": "#6b2f1d",
+  "top": true,
+  "ar": "الكتاب ومن استعاره",
+  "en": "The book and who borrowed it"
+ },
+ "sweetra": {
+  "bg": "#e0327f",
+  "ar": "ثلاث حلوى وتبدأ الفرقعة",
+  "en": "Match three and it pops"
+ },
+ "jumal": {
+  "bg": "#0f8f6b",
+  "ar": "الكلمة مخبّأة بين الحروف",
+  "en": "The word hides in the letters"
+ },
+ "tictactonz": {
+  "bg": "#e8d5f5",
+  "ar": "أتحدّاك على هاتف واحد",
+  "en": "You versus me, one phone"
+ },
+ "crush-game": {
+  "bg": "#ff86b6",
+  "ar": "لعبة مطابقة لم تُكتب بعد",
+  "en": "A match game, not written yet"
+ },
+ "hue-mixer": {
+  "bg": "#121216",
+  "ar": "امزج اللون وانسخ كوده",
+  "en": "Mix a colour, copy its code"
+ },
+ "factforge": {
+  "bg": "#1a1420",
+  "ar": "من الفكرة إلى يوتيوب وحده",
+  "en": "From an idea to YouTube, alone"
+ },
+ "cutreact": {
+  "bg": "#d8232a",
+  "ar": "المقطع والتعليق بضغطة واحدة",
+  "en": "Clip and voiceover in a single run"
+ },
+ "truckgo-ai": {
+  "bg": "#1d7a67",
+  "ar": "كم تكلّف هذه الشحنة؟",
+  "en": "What will this load cost?"
+ },
+ "etimad-tenders": {
+  "bg": "#e4e0fb",
+  "top": true,
+  "ar": "المنافسة المناسبة قبل فواتها",
+  "en": "The right tender, before it closes"
+ },
+ "solar-community-icons": {
+  "bg": "#6a4be0",
+  "ar": "٢٥٠٠ أيقونة بسطر واحد",
+  "en": "2,500 icons, one import"
+ },
+ "flutter-websocket-manager": {
+  "bg": "#cfe3fb",
+  "ar": "اتصال حيّ بصنف واحد",
+  "en": "A live socket in one class"
+ },
+ "video-compressor-plus": {
+  "bg": "#f0483e",
+  "ar": "الفيديو نفسه بحجم أصغر",
+  "en": "The same video, a smaller file"
+ },
+ "shared-utils": {
+  "bg": "#d9dee6",
+  "ar": "ما تكرّر مرّتين صار مكتبة",
+  "en": "Written twice? Now it is a library"
+ },
+ "voice-call-core": {
+  "bg": "#0b4a33",
+  "ar": "صوت المكالمة بلا صدى",
+  "en": "Call audio without the echo"
+ },
+ "hyperpay-flutter-plugin": {
+  "bg": "#dfe6f7",
+  "ar": "جسر الدفع إلى Flutter",
+  "en": "A payment bridge into Flutter"
+ },
+ "clean-architecture": {
+  "bg": "#1d5c63",
+  "ar": "ميزة واحدة في ثلاث طبقات",
+  "en": "One feature, three layers"
+ },
+ "intl-phone-utils": {
+  "bg": "#bfe8e3",
+  "ar": "من الرقم إلى علم دولته",
+  "en": "From a number to its flag"
+ },
+ "copypaste": {
+  "bg": "#3d63e8",
+  "ar": "كل ما نسختَه ما زال هنا",
+  "en": "Everything you copied is still here"
+ },
+ "whatsapp-notification-saver": {
+  "bg": "#1c4a34",
+  "ar": "حذفها المرسل وما زلت تقرؤها",
+  "en": "They deleted it, you still have it"
+ },
+ "ardev-dev": {
+  "bg": "#ece7dd",
+  "top": true,
+  "ar": "أعمالي صفحةً صفحة",
+  "en": "My work, page by page"
+ },
+ "oxfile": {
+  "bg": "#e2590f",
+  "top": true,
+  "ar": "ملفّاتك تُعالَج ولا تغادر جهازك",
+  "en": "Your files, never uploaded"
+ },
+ "qr-generator": {
+  "bg": "#5a48e8",
+  "top": true,
+  "ar": "رمز لكل شيء وبألوانك",
+  "en": "A code for anything, in your colours"
+ },
+ "colorcraft": {
+  "bg": "#1a1026",
+  "top": true,
+  "ar": "لون واحد ولوحة كاملة",
+  "en": "Pick one colour, get a palette"
+ },
+ "typeblaze": {
+  "bg": "#f25f7e",
+  "top": true,
+  "ar": "كم كلمة في الدقيقة؟",
+  "en": "How many words a minute?"
+ },
+ "calcpro": {
+  "bg": "#f7a51c",
+  "top": true,
+  "ar": "ثماني حاسبات في صفحة واحدة",
+  "en": "Eight calculators, one page"
+ },
+ "brainquiz": {
+  "bg": "#8f35d1",
+  "top": true,
+  "ar": "أجب قبل أن ينتهي الوقت",
+  "en": "Answer before time runs out"
+ },
+ "resumeforge": {
+  "bg": "#dcdafc",
+  "top": true,
+  "ar": "اكتب سيرتك وشاهدها تكتمل",
+  "en": "Write your résumé, watch it land"
+ },
+ "timerpro": {
+  "bg": "#6a2fe0",
+  "top": true,
+  "ar": "ركّز، ثم استرح",
+  "en": "Focus, then breathe"
+ },
+ "passgen": {
+  "bg": "#128a45",
+  "top": true,
+  "ar": "كلمة مرور لا يخمّنها أحد",
+  "en": "A password no one guesses"
+ },
+ "numwords": {
+  "bg": "#c8f0e8",
+  "top": true,
+  "ar": "الرقم مكتوبًا بتسع لغات",
+  "en": "Numbers, written in nine languages"
+ },
+ "codesnap": {
+  "bg": "#ff6a3d",
+  "top": true,
+  "ar": "الكود صورة تستحقّ النشر",
+  "en": "Code as an image worth posting"
+ },
+ "markflow": {
+  "bg": "#0d8f96",
+  "top": true,
+  "ar": "اكتب Markdown وشاهد الصفحة",
+  "en": "Write Markdown, see the page"
+ },
+ "units-converter": {
+  "bg": "#c4e6fb",
+  "top": true,
+  "ar": "قيمة واحدة بكل الوحدات",
+  "en": "One value, every unit"
+ },
+ "ageblaze": {
+  "bg": "#0796b4",
+  "top": true,
+  "ar": "عمرك الآن حتى الثانية",
+  "en": "Your age, to the second"
+ },
+ "discussion-boards": {
+  "bg": "#3178e8",
+  "top": true,
+  "ar": "أوّل مشروع Django",
+  "en": "The first Django project"
+ },
+ "django-blog": {
+  "bg": "#123d2a",
+  "top": true,
+  "ar": "لوحة مكتبة لا مدوّنة",
+  "en": "A bookshop desk, not a blog"
+ },
+ "html-templates": {
+  "bg": "#e2492a",
+  "top": true,
+  "ar": "أوّل صفحة كُتبت باليد",
+  "en": "The first page, written by hand"
+ },
+ "services-platform": {
+  "bg": "#bfe6dc",
+  "top": true,
+  "ar": "قبل ترك جو كانت هذه",
+  "en": "Before TruckGo, there was this"
+ },
+ "to-do-api": {
+  "bg": "#26485f",
+  "ar": "مهامك وحدك برمز دخولك",
+  "en": "Your tasks, your token"
+ },
+ "portfolio-2023": {
+  "bg": "#ffc400",
+  "top": true,
+  "ar": "كيف كنتُ أُعرّف بنفسي",
+  "en": "How I used to introduce myself"
+ },
+ "al-mashriqi-furniture": {
+  "bg": "#0b1d26",
+  "top": true,
+  "ar": "أثاث الفنادق بواجهة تليق به",
+  "en": "Hotel furniture, properly shown"
+ }
+}

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { Shell } from "@/components/site/pages/Shell";
+import { ProjectCover } from "@/components/site/work/ProjectCover";
+import { projectCover } from "@/lib/covers";
 import { useLang } from "@/components/LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -54,11 +56,17 @@ function BrowserShot({ src, alt, host }: { src: string; alt: string; host?: stri
 
 export function ProjectPage({ p, index, total }: { p: Project; index: number; total: number }) {
   const { t, lang } = useLang();
+  const cover = projectCover(p.name, lang);
   const title = lang === "ar" && p.nameAr ? p.nameAr : p.name;
 
   return (
-    <Shell>
-      <div className="grid items-center gap-10 md:grid-cols-[1fr_1.05fr] md:gap-10 lg:gap-16">
+    <Shell wide={!!cover}>
+      <div
+        className={cn(
+          "grid items-center gap-10",
+          cover ? "lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] lg:gap-14" : "md:grid-cols-[1fr_1.05fr] md:gap-10 lg:gap-16"
+        )}
+      >
         <div  className="anim " style={{ "--d": "0s" } as React.CSSProperties}>
           {/* الترتيب يتبع اتجاه الصفحة: الرقم أوّلاً في القراءة، ثم السنة. */}
           <div className="flex items-center gap-3 font-mono text-[11px] text-fg-faint">
@@ -70,7 +78,7 @@ export function ProjectPage({ p, index, total }: { p: Project; index: number; to
           </div>
 
           <div className="mt-6 flex items-center gap-3.5">
-            {p.icon && (
+            {p.icon && !cover && (
               <Image
                 src={p.icon}
                 alt=""
@@ -134,8 +142,15 @@ export function ProjectPage({ p, index, total }: { p: Project; index: number; to
           )}
         </div>
 
-        <div className="min-w-0">
-          {p.shots && !(p.heroWeb && p.cover) ? <Phones shots={p.shots} name={title} /> : p.cover ? (
+        <div className={cn("min-w-0", cover && "max-lg:order-first")}>
+          {cover ? (
+            <div
+              className="anim relative aspect-[16/10] overflow-hidden rounded-[22px] shadow-lift ring-1 ring-white/10 sm:rounded-[30px]"
+              style={{ "--d": "0.12s" } as React.CSSProperties}
+            >
+              <ProjectCover cover={cover} eager={index === 1} />
+            </div>
+          ) : p.shots && !(p.heroWeb && p.cover) ? <Phones shots={p.shots} name={title} /> : p.cover ? (
             <BrowserShot
               src={p.cover}
               alt={title}
