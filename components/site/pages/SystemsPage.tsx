@@ -9,6 +9,7 @@ import { Em } from "@/components/site/Em";
 import { useDeck } from "@/components/site/DeckContext";
 import { brandOf, Logo, type Brand } from "@/components/site/work/brand";
 import { Mockup } from "@/components/site/work/Mockup";
+import { Parts } from "@/components/site/work/Parts";
 import { useLang } from "@/components/LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -26,29 +27,23 @@ type Slide = { work: Work; group: WorkGroup; brand: Brand; n: number };
  * فالمخطّط، فالبانر — والأحدث قبل الأقدم. فإضافة لقطات لمشروعٍ ترفعه تلقائياً.
  */
 const PRIORITY = [
-  // عائلات المنتجات في الإنتاج: المنتج ثم أدواته الملاصقة له (الإدارة، الساعة، الموقع، المدوّنة).
-  "Abber", "Abber Admin", "Abber Watch", "Abber Web",
-  "Wisal", "Wisal Admin", "Wisal Web",
-  "Azbah", "Azbah Admin", "Azbah Web",
-  "Manam",
-  "Building Planner",
-  "Maskani", "Maskani Admin",
+  // المنتجات في الإنتاج. كل عائلة بطاقة واحدة، ومكوّناتها (الإدارة، الموقع، الساعة…) أيقونات داخلها.
+  "Abber", "Wisal", "Azbah", "Burhan", "Manam", "Building Planner", "Retirement Calculator", "Maskani",
   // ثم أقوى الأعمال وأجملها تصميماً.
   "Sweetra", "MikroTik Manager Pro",
   "Faheem", "Linkati", "Moqawlat", "Etimad Tenders", "Payment gateways", "DBCargo",
-  "AppProof", "AppProof Web", "Somow", "Kushak",
+  "AppProof", "Somow", "Kushak",
   "TicTacTonz", "WhatsApp Stickers", "ardev.dev", "Portfolio 2023", "Shipperit",
-  "Wasselak", "Wasselak Captain", "Wasselak Business", "Wasselak Employee", "Wasselak Admin", "Wasselak Core",
-  "Wasla", "Jumal", "Lumi",
+  "Wasselak", "Jumal", "Lumi",
   "FactForge",
-  "TruckGo", "TruckGo Driver", "TruckGo Web", "TruckGo AI",
+  "TruckGo",
   "HyperPay Flutter",
   "solar_community_icons", "video_compressor_plus", "flutter_websocket_manager", "shared_utils", "voice_call_core",
   "Hue Mixer", "Alminshar", "Oxfile", "CutReact",
 ];
 
 /** ما يُعرض في آخر الشريط بعد كل شيء، بطلب المالك. */
-const LAST = ["Abber Blog", "Django Blog"];
+const LAST = ["Django Blog"];
 
 function rank(work: Work, brand: Brand, order: number) {
   const listed = PRIORITY.indexOf(work.name);
@@ -101,7 +96,10 @@ export function SystemsPage() {
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("project")?.toLowerCase();
     if (!q) return;
-    const hit = slides.find((s) => s.work.name.toLowerCase().startsWith(q));
+    // الثانية للروابط القديمة إلى مكوّن صار داخل بطاقة منتجه: ‎abber admin ← Abber.
+    const hit =
+      slides.find((s) => s.work.name.toLowerCase().startsWith(q)) ??
+      slides.find((s) => q.startsWith(s.work.name.toLowerCase() + " "));
     if (hit) setI(hit.n);
   }, [slides]);
 
@@ -220,7 +218,7 @@ export function SystemsPage() {
         <div className="grid grid-cols-[minmax(0,1fr)] items-stretch lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]">
           <div
             key={`info-${i}`}
-            className="order-2 flex min-w-0 flex-col justify-center px-6 py-6 [container-type:inline-size] sm:px-9 lg:order-1 lg:py-8"
+            className="order-2 flex min-h-[420px] min-w-0 flex-col justify-center px-6 py-6 [container-type:inline-size] sm:px-9 lg:order-1 lg:min-h-[370px]"
             style={reduce ? undefined : { animation: `rise-in 0.6s ${EASE} both` }}
           >
             <div className="flex items-center gap-3.5">
@@ -248,31 +246,35 @@ export function SystemsPage() {
               {t(cur.work.about ?? cur.work.kind)}
             </p>
 
-            {/* صفّ واحد من التقنيات بارتفاع ثابت. */}
-            <div className="mt-5 flex h-[26px] flex-wrap gap-1.5 overflow-hidden">
-              {cur.work.stack.map((s) => (
-                <span key={s} className="glass rounded-lg px-2.5 py-1 font-mono text-[11px] text-fg-muted" dir="ltr">
-                  {s}
-                </span>
-              ))}
-            </div>
-
-            {/* مكان الرابط محجوز حتى لو لم يوجد، كي لا يتغيّر ارتفاع اللوحة بين شريحة وأخرى. */}
-            <div className="mt-6 h-6">
-            {cur.work.href && (
-              <a
-                href={cur.work.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex w-fit items-center gap-1 border-b border-white/15 pb-0.5 text-sm text-ink transition-colors hover:border-white/60"
-              >
-                {t({ en: "Open", ar: "افتحه" })}
-                <ArrowUpRight
-                  size={13}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
+            {cur.work.parts && (
+              <div className="mt-4">
+                <Parts parts={cur.work.parts} />
+              </div>
             )}
+
+            {/* صفّ واحد بارتفاع ثابت: التقنيات، والرابط في آخره. */}
+            <div className="mt-5 flex h-[26px] max-w-md items-center gap-4">
+              <div className="flex h-full min-w-0 flex-1 flex-wrap gap-1.5 overflow-hidden">
+                {cur.work.stack.map((s) => (
+                  <span key={s} className="glass rounded-lg px-2.5 py-1 font-mono text-[11px] text-fg-muted" dir="ltr">
+                    {s}
+                  </span>
+                ))}
+              </div>
+              {cur.work.href && (
+                <a
+                  href={cur.work.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex shrink-0 items-center gap-1 border-b border-white/15 pb-0.5 text-sm text-ink transition-colors hover:border-white/60"
+                >
+                  {t({ en: "Open", ar: "افتحه" })}
+                  <ArrowUpRight
+                    size={13}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              )}
             </div>
           </div>
 
@@ -350,12 +352,12 @@ function CtrlButton({ label, onClick, children }: { label: string; onClick: () =
 
 /** منصّة العرض: لقطات التطبيق، أو لقطة الموقع، أو بانر المنتج لمن لا لقطات له. */
 function Stage({ work, brand, title, ar, group }: { work: Work; brand: Brand; title: string; ar: boolean; group: string }) {
-  if (work.shots?.length) return <Shots shots={work.shots} title={title} watch={work.device === "watch"} />;
+  if (work.shots?.length) return <Shots shots={work.shots} title={title} />;
   if (work.cover) return <Cover src={work.cover} title={title} host={work.href?.replace(/^https?:\/\//, "")} />;
   return <Mockup work={work} brand={brand} name={title} ar={ar} group={group} />;
 }
 
-function Shots({ shots, title, watch }: { shots: string[]; title: string; watch?: boolean }) {
+function Shots({ shots, title }: { shots: string[]; title: string }) {
   const three = shots.slice(0, 3);
   const fan = three.length === 3;
   return (
@@ -371,11 +373,10 @@ function Shots({ shots, title, watch }: { shots: string[]; title: string; watch?
             alt={`${title} — ${k + 1}`}
             className={cn(
               "w-auto rounded-[18px] border border-white/15 bg-black/40 object-contain shadow-lift sm:rounded-[22px]",
-              // شاشة الساعة شبه مربّعة: بارتفاع الهاتف تتجاوز عرض النافذة، فتُصغَّر.
-              watch ? (mid ? "z-10 h-[58%]" : "h-[46%]") : mid ? "z-10 h-full" : "h-[82%]",
+              mid ? "z-10 h-full" : "h-[82%]",
               !fan && k > 0 && "ms-4",
-              fan && k === 0 && (watch ? "-me-10 -rotate-[5deg]" : "-me-12 -rotate-[5deg] sm:-me-8"),
-              fan && k === 2 && (watch ? "-ms-10 rotate-[5deg]" : "-ms-12 rotate-[5deg] sm:-ms-8")
+              fan && k === 0 && "-me-12 -rotate-[5deg] sm:-me-8",
+              fan && k === 2 && "-ms-12 rotate-[5deg] sm:-ms-8"
             )}
           />
         );

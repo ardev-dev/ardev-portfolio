@@ -4,8 +4,8 @@ import {
   Baby, Bot, BookOpen, Boxes, Braces, Briefcase, Building2, Calculator, CalendarDays, ClipboardList, Code, CreditCard,
   FileText, Film, FolderOpen, Gamepad2, GraduationCap, HardHat, Keyboard, KeyRound, Layers, LayoutDashboard, Library,
   Link2, ListChecks, MapPin, MessageSquareText, MessagesSquare, Newspaper, Package, Palette, PenLine, Puzzle, QrCode,
-  Receipt, Router, Ruler, Server, Share2, ShieldCheck, ShoppingBag, Smile, Sparkles, Store, Timer, Truck, Users,
-  Utensils, Wallet, Watch, Workflow, Wrench,
+  Receipt, Router, Ruler, Server, ShoppingBag, Smile, Sparkles, Store, Timer, Truck, Users,
+  Utensils, Wallet, Workflow, Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { L, Work } from "@/lib/data";
@@ -56,19 +56,7 @@ const GROUPS: Record<string, Brand> = {
  * مشروعٍ جديد تغيّر شكل مشروعٍ قديم بصمت.
  */
 const OVERRIDES: Record<string, Partial<Brand>> = {
-  // لوحات الإدارة والتطبيقات الفرعية
-  "Abber Admin": { Icon: ShieldCheck },
-  "Wisal Admin": { Icon: ShieldCheck },
-  "Maskani Admin": { Icon: ShieldCheck },
-  "Azbah Admin": { Icon: ShieldCheck },
-  "Wasselak Admin": { Icon: ShieldCheck },
-  "Wasselak Employee": { Icon: Users },
-  "Wasselak Business": { Icon: Store },
-  "Abber Blog": { Icon: Newspaper },
-  "Abber Watch": { Icon: Watch },
   // التوصيل
-  "Wasselak Core": { Icon: Server },
-  "TruckGo Web": { Icon: LayoutDashboard },
   "Mapbox App": { Icon: MapPin },
   // المال
   Kushak: { Icon: Store },
@@ -79,7 +67,6 @@ const OVERRIDES: Record<string, Partial<Brand>> = {
   Moqawlat: { Icon: HardHat },
   // الاجتماعية والمحتوى
   KingLink: { Icon: Link2 },
-  Wasla: { Icon: Share2 },
   Story: { Icon: Newspaper },
   Blogstory: { Icon: Newspaper },
   Mogamo3aty: { Icon: Users },
@@ -91,7 +78,6 @@ const OVERRIDES: Record<string, Partial<Brand>> = {
   // بنية الخدمات كما في مستودعها: NGINX أمام عدّة خدمات Django، قاعدة بيانات لكل خدمة.
   Purete: { Icon: Server, scene: "services" },
   AppProof: { Icon: ClipboardList },
-  "AppProof Web": { Icon: ClipboardList },
   Somow: { Icon: LayoutDashboard },
   // التعليم
   Lumi: { Icon: Baby },
@@ -143,7 +129,6 @@ const OVERRIDES: Record<string, Partial<Brand>> = {
   "Discussion Boards": { Icon: MessagesSquare },
   "Django Blog": { Icon: Newspaper },
   "HTML Templates": { Icon: Braces },
-  "Services Platform": { Icon: LayoutDashboard },
   "To-do API": { Icon: ListChecks, scene: "code" },
   "Portfolio 2023": { Icon: Briefcase },
   "Al-Mashriqi Furniture": { Icon: Building2 },
