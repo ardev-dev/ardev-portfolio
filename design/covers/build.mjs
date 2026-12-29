@@ -31,14 +31,14 @@ export function jobs(only = [], langs = ["ar", "en"], url = local, iconHtml) {
   return covers.map((o) => ({ ...o, slug: slugOf(o.n) })).filter((o) => !only.length || only.includes(o.slug)).flatMap((o) => {
     const w = catalog[o.n];
     if (!w) throw new Error(`ليس في الفهرس: ${o.n}`);
-    const src = o.s ?? (w.shots?.length ? w.shots : w.cover ? [w.cover] : []);
+    const icon = o.icon ?? w.icon;
+    return langs.map((lang) => {
+    const src = (Array.isArray(o.s) ? o.s : o.s?.[lang]) ?? (w.shots?.length ? w.shots : w.cover ? [w.cover] : []);
     const lifts = (o.lifts ?? []).map((l) => {
       const at = src[l.s ?? l.i ?? 0];
       if (typeof l.r === "number" && !rects[at]?.r[l.r]) throw new Error(`لا مستطيل ${l.r} في ${at}`);
       return { ...l, r: typeof l.r === "number" ? rects[at].r[l.r] : l.r };
     });
-    const icon = o.icon ?? w.icon;
-    return langs.map((lang) => {
       const shots = src.map((p) => { const [a, b] = size(file(p)); return { src: url(p), w: a, h: b, island: b / a > 1.7 && !noIsland.test(p), alt: "" }; });
       if (shots[0]) shots[0].alt = lang === "ar" ? `لقطة من ${w.nameAr || o.n}` : `Screenshot of ${o.n}`;
       return { slug: `${o.slug}-${lang}`, base: o.slug, lang, name: o.n, nameAr: w.nameAr, src, icon, html: compose({ ...o, lifts, name: o.n, nameAr: w.nameAr }, shots, iconHtml ? { html: iconHtml(icon), big: o.lay === "badge" ? url(icon) : undefined } : { src: url(icon) }, lang) };
@@ -47,7 +47,8 @@ export function jobs(only = [], langs = ["ar", "en"], url = local, iconHtml) {
 }
 
 const face = (w, k, range) => `@font-face{font-family:'IBM Plex Sans Arabic';font-weight:${w};src:url('${pathToFileURL(path.join(HERE, `fonts/plex-${k}-${w}.woff2`)).href}');unicode-range:${range}}`;
-export const fontCss = [500, 700].map((w) => face(w, "arabic", "U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F") + face(w, "latin", "U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122")).join("");
+export const fontCss = [500, 700].map((w) => face(w, "arabic", "U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F") + face(w, "latin", "U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122")).join("") +
+  `@font-face{font-family:'Baloo Bhaijaan 2';font-weight:400 800;src:url('${pathToFileURL(path.join(HERE, "fonts/baloo-bhaijaan-2.woff2")).href}')}`; // خطّ سويترا، من مستودعها (OFL)
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { default: sharp } = await import("sharp");

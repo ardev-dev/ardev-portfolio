@@ -8,7 +8,7 @@ const work = (...a) => a.map((x) => `/work/${x}.webp`);
 const apps = (...a) => a.map((x) => `/apps/${x}.webp`);
 export const slugOf = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /** لقطات بلا جزيرة علوية (التُقطت بلا إطار نظام، أو جزيرتها ظاهرة فيها). */
-export const noIsland = /^\/apps\/|solar-1|mikrotik|sweetra|planner|linkati|manam|abber2|maskani-(home|city|house)|abber-(home|pick|profile)/;
+export const noIsland = /^\/apps\/|solar-1|mikrotik|sweetra|planner|linkati|manam|abber2|maskani-(home|city|house|app)|abber-(home|pick|profile)/;
 
 export const covers = [
   { n: "Abber", icon: "abber2-icon.webp", s: ["abber2-home.webp", "abber2-c-write.webp", "abber2-c-answer.webp"], g: ["#170c26", "#3a1b5a", "#87486f", "#e6a66f"], stops: [0, 46, 80, 100], hot: "#ffc678", grad: 1, w: ["night"], y: 92,
@@ -20,8 +20,11 @@ export const covers = [
   { n: "Azbah", s: ["/apps/azbah-1.webp", "/apps/azbah-2.webp"], g: "#ecc48e", hot: "#8a3d0c", w: ["dunes", { tent: 1, tx: 1330, ty: 906, ts: 0.9, mx: 1400, my: 150 }], lay: "two",
     lifts: [{ r: [20, 733, 586, 92], k: 1.2, dy: -14 }, { r: [20, 886, 586, 92], k: 1.2, dy: 4 }],
     ar: ["الطلعة على الكل", "والحساب واضح", "كل مصروف بصاحبه، والقسمة تُحسب وحدها."], en: ["Share the trip,", "not the math", "Every expense has a payer, and the split is worked out for you."] },
-  { n: "Maskani", s: ["maskani-home.webp", "maskani-house.webp"], g: "#0f3d40", hot: "#f5ae3d", w: ["gulf", { land: "#184b4e", edge: "#2d6568", under: "#a86d14", top: "#f5ae3d" }], x: 372, pw: 452, y: 80,
-    lifts: [{ r: 3, k: 1.3 }, { r: [58, 222, 154, 84], k: 2.1, dx: -34, dy: -6, rim: 0, rad: 0.3 }],
+  // من مستودع التطبيق (store/mockups): شاشته وشارع اللقطة الأولى، والهاتف نافذة عليه بالمحاذاة نفسها
+  { n: "Maskani", s: ["maskani-app-home.webp", "maskani-night.webp"], g: "#0f3d40", hot: "#f5ae3d", shade: "#041b1d", w: "none", x: 236, pw: 474, y: 74, edge: 0, pin: ["#f5ae3d", "#10201f"], rim: "#4d6365",
+    art: [{ s: 1, back: 1, on: 0, w: 3600, at: [1332, 231] }], veil: ["#0f3d40", 860, 1290],
+    lifts: [{ r: [212, 1096, 702, 712], k: 1.27, dx: 44, dy: -20, rad: 0.07 }],
+    pins: [{ t: "100 ألف", at: [506, 527], g: 2.05, on: 1 }, { t: "بيت للبيع", at: [84, 657], g: 1.75 }, { t: "14 مليون", at: [836, 730], g: 1.75 }],
     ar: ["البيوت بأسعارها", "على الخريطة", "اختر الحيّ، وقارن ما فيه."], en: ["Homes with prices,", "on the map", "Pick a neighbourhood and compare what is there."] },
 
   /* ── استشارات ── */
@@ -101,8 +104,10 @@ export const covers = [
     ar: ["شبكة اجتماعية", "عند باب الدخول", "هيكل من مرحلة التعلّم: شاشة الدخول وحدها."], en: ["A social network", "at its front door", "A learning-stage skeleton: the sign-in screen only."] },
   { n: "KingLink", s: work("kinglink-1", "kinglink-3"), g: "#0a8f43", hot: "#d8ff9e", w: "bubbles", lay: "two", lifts: [{ r: 6, k: 1.2 }],
     ar: ["مجموعة واتساب", "على مقاسك", "تصفّح الأقسام، وافتح الرابط، أو انشر رابطك."], en: ["A WhatsApp group", "that fits you", "Browse sections, open a link or post your own."] },
-  { n: "Linkati", s: ["linkati-1.webp", "linkati-2.webp"], g: "#c4f04f", hot: "#1f7a34", w: ["graph"], lay: "two", lifts: [{ r: 2, k: 1.2 }, { r: 12, k: 1.2 }],
-    ar: ["رابط الانضمام", "بعد مراجعة", "كل رابط يمرّ على المشرف قبل أن يظهر."], en: ["Join links,", "checked first", "Every link passes a moderator before it shows."] },
+  // من مستودع التطبيق (store/assets): شاشة المتجر الأولى، وتذكرتاها كما في غلافه
+  { n: "Linkati", s: ["linkati-app-home.webp"], g: "#c8f169", hot: "#0b5563", ink: "#10181b", shade: "#10181b", w: ["linkmark", { c: "#b3df52" }], glow: 0, calm: 0, x: 176, pw: 486, y: 70, tilt: -8, edge: 0,
+    lifts: [{ r: [38, 1175, 845, 206], k: 1.34, dx: 4, dy: -16, rad: 0.064, inset: 1 }, { r: [39, 1414, 843, 202], k: 1.34, dx: 30, dy: 26, rad: 0.064, inset: 1 }],
+    ar: ["مجتمعك القادم", "بنقرة", "مجموعات واتساب وقنوات تيليجرام في مكان واحد."], en: ["Your next community,", "one tap away", "WhatsApp groups and Telegram channels in one place."] },
   { n: "Story", s: work("story-1", "story-3"), g: "#ffd9c4", hot: "#c23f14", w: "ripple", lay: "pair",
     ar: ["صورتك", "ومن يتابعك", "قصّ وارفع وتابع، وخلاصة وشبكة منشورات."], en: ["Your photo and", "who follows it", "Crop, upload, follow, with a feed and a grid."] },
   { n: "Blogstory", s: work("blogstory-1", "blogstory-2"), g: "#1583a8", hot: "#ffd75e", w: "books", lay: "two", lifts: [{ r: 0, k: 1.18 }],
@@ -139,8 +144,10 @@ export const covers = [
     ar: ["جودة تطبيقك", "تقرير كل يوم", "الاستخدام والأعطال وتقييم التجربة أمام المطوّر."], en: ["App quality,", "reported daily", "Usage, crashes and ratings in front of the developer."] },
 
   /* ── الشبكات ── */
-  { n: "MikroTik Manager Pro", s: work("mikrotik-1", "mikrotik-3"), g: "#0c2a55", hot: "#5cc8ff", w: "signal", lay: "two", lifts: [{ r: 2, k: 1.2 }],
-    ar: ["شبكتك كلّها", "من هاتفك", "يخاطب RouterOS مباشرة: المستخدمون والكروت والسجلّات."], en: ["Your network,", "from your phone", "Talks to RouterOS directly: users, vouchers and logs."] },
+  // الموكب الجاهز في مستودع التطبيق (store_assets/mockup.png) كما هو، ونصّه حيّ
+  { n: "MikroTik Manager Pro", s: ["mikrotik-mockup.webp"], g: "#0a0d14", hot: "#8ea2ff", shade: "#000000", w: "none", lay: "none", glow: 0, calm: 0, still: 1, tx: 1016, txw: 500, fs: 78,
+    art: [{ s: 0, back: 1, x: 0, y: 0, w: 981.5, mask: "linear-gradient(90deg, #000 94%, transparent 100%)" }],
+    ar: ["راوترك وكروته", "من هاتفك", "راقب الراوتر، وولّد كروت الهوتسبوت وصمّمها واطبعها."], en: ["Your router,", "in your hand", "Watch it live, then design and print hotspot vouchers."] },
   { n: "Custom Socket Push", s: ["code-socket-push.webp"], g: "#ffcf3f", hot: "#a03c00", edge: "#ffcf3f", w: "ripple", lay: "code", ox: 0, oy: 330, zoom: 1.9, lifts: [{ r: [54, 998, 740, 94], k: 1.2, dx: 20 }],
     ar: ["كيف يصل", "الإشعار؟", "تجربة مبكّرة برموز Firebase وإشعارات محلية."], en: ["How does a push", "get here?", "An early experiment with Firebase tokens and local alerts."] },
 
@@ -155,8 +162,11 @@ export const covers = [
     ar: ["الكتاب ومن", "استعاره", "برنامج سطح مكتب بـ PyQt للفهرسة والإعارة."], en: ["The book and", "who borrowed it", "A PyQt desktop app for cataloguing and lending."] },
 
   /* ── ألعاب ── */
-  { n: "Sweetra", s: work("sweetra-v2-1", "sweetra-v2-3"), g: "#e0327f", hot: "#ffe45c", w: "candy", lay: "two",
-    ar: ["ثلاث حلوى", "وتبدأ الفرقعة", "محرّك مطابقة خاصّ، وحلّال يتحقّق من كل مرحلة."], en: ["Match three", "and it pops", "A custom match engine and a solver that checks every level."] },
+  // من مستودع اللعبة: شاشات المتجر، وقطعها وشعارها من رسومها المتّجهة، وشراب اللقطات
+  { n: "Sweetra", s: Object.fromEntries(["ar", "en"].map((l) => [l, [`sweetra-app-fruits-${l}.webp`, `sweetra-app-sweets-${l}.webp`, `sweetra-app-jewels-${l}.webp`, "sweetra-scene.webp", "sweetra-logo.webp", "sweetra-fruit-1.webp", "sweetra-bomb.webp", "sweetra-gem-3.webp", "sweetra-bake-3.webp", "sweetra-bake-5.webp", "sweetra-fruit-6.webp"]])), g: "#7a4d78", dark: true, hot: "#ffe9a8", shade: "#1c062e", w: "syrup", lay: "fan", glow: 0, calm: 0, rim: "#a9a4b4",
+    logo: { s: 4, w: 400 }, letter: { f: "Baloo Bhaijaan 2", c: "#43104f" }, fs: 75, gap: 14, tx: 896,
+    art: [{ s: 3, back: 1, x: 0, y: 0, w: 1600 }, { s: 5, x: 96, y: 760, w: 210, rot: -12, cast: 1 }, { s: 6, x: 560, y: 770, w: 200, rot: 8, cast: 1 }, { s: 7, x: 742, y: 560, w: 112, rot: 12, cast: 1 }, { s: 8, x: -66, y: 560, w: 150, rot: -12, cast: 1 }, { s: 9, x: 1440, y: 800, w: 170, rot: 10, cast: 1 }, { s: 10, x: 856, y: 850, w: 150, rot: -14, cast: 1 }],
+    ar: ["ثلاثة عوالم للّعب", "ورحلة من 2000 مرحلة", "فواكه · حلويات · جواهر"], en: ["Three worlds to play", "A 2000-level journey", "Fruits · Sweets · Jewels"] },
   { n: "Jumal", s: work("jumal-1", "jumal-2"), g: "#0f8f6b", hot: "#ffe07a", w: ["letters", { t: ["ج", "م", "ل", "ك", "ة", "ن", "ي", "و"] }], lay: "two", lifts: [{ r: [85, 294, 456, 138], k: 1.2, rim: 0 }],
     ar: ["الكلمة مخبّأة", "بين الحروف", "ارسمها على الشبكة، واكسب نجومك قبل الوقت."], en: ["The word hides", "in the letters", "Trace it on the grid and earn stars against the clock."] },
   { n: "TicTacTonz", s: work("tictactonz-2", "tictactonz-1"), g: "#e8d5f5", hot: "#6a2aa8", w: "xo", lay: "two", x: 222, pw: 536, x2: -96, lifts: [{ r: 6, k: 1.12, dy: 30 }],

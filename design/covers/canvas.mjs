@@ -18,6 +18,7 @@ const by = Object.fromEntries(all.map((j) => [j.slug, j]));
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 const boards = {}, order = [], notes = {}, pages = [];
 const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&amp;display=swap";
+const BALOO = "https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&amp;display=swap";
 const COLS = 4, GX = 1680, GY = 1160;
 for (const g of groups) {
   const list = all.filter((j) => j.lang === "ar" && g.names.includes(j.name)).sort((a, b) => g.names.indexOf(a.name) - g.names.indexOf(b.name));
@@ -33,7 +34,7 @@ for (const g of groups) {
       boards[f] = { x: (i % COLS) * GX, y: y0 + Math.floor(i / COLS) * GY, w: 1600, h: 1000, title, page }; order.push(f);
       fs.writeFileSync(path.join(out, f), `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title><script src="./support.js"></script></head>
-<body><x-dc><helmet><link rel="stylesheet" href="${FONTS}"><style>body{margin:0}</style></helmet>
+<body><x-dc><helmet><link rel="stylesheet" href="${FONTS}">${j.html.includes("Baloo Bhaijaan 2") ? `<link rel="stylesheet" href="${BALOO}">` : ""}<style>body{margin:0}</style></helmet>
 ${j.html}
 </x-dc><script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1600, "height": 1000}}'>class Component extends DCLogic { renderVals() { return {}; } }</script></body></html>
 `);
