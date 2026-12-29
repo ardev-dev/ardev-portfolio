@@ -32,7 +32,7 @@ export function compose(o, shots, icon, lang) {
   if (lay === "two") { ph(1, o.x2 ?? -52, o.y2 ?? 224, o.pw2 ?? 398); ph(0, o.x ?? 306, o.y ?? 66, o.pw ?? 452); }
   if (lay === "pair") { ph(1, o.x2 ?? 416, o.y2 ?? 40, o.pw2 ?? 392); ph(0, o.x ?? 92, o.y ?? 150, o.pw ?? 440); }
   if (lay === "tri") { const y = o.y ?? 372; ph(1, 246, y + 76, 330); ph(2, 1024, y + 76, 330); ph(0, 600, y, 400); }
-  if (lay === "web") { const w = o.pw ?? 1200, y = o.y ?? 366, h = (shots[0].h - (o.oy ?? 0)) * (w / shots[0].w) + w * 0.03; pn(0, o.x ?? 200, y, w, { oy: o.oy, h: Math.max(h, H - y + 30) }); }
+  if (lay === "web") { const w = o.pw ?? 1200, y = o.y ?? 366, h = (shots[0].h - (o.oy ?? 0)) * ((w * (o.zoom ?? 1)) / shots[0].w) + w * 0.03; pn(0, o.x ?? 200, y, w, { zoom: o.zoom, ox: o.ox, oy: o.oy, h: Math.max(h, H - y + 30) }); }
   if (lay === "side") pn(0, o.x ?? -48, o.y ?? 128, o.pw ?? 850, { zoom: o.zoom ?? 1.5, ox: o.ox, oy: o.oy, h: o.ph ?? 1000 });
   if (lay === "code") { // النافذة بطول شيفرتها، موسّطة، ولا تتجاوز الحافة
     const pw = o.pw ?? 748, zoom = o.zoom ?? 1.9, oy = o.oy ?? 62, full = (shots[0].h - oy) * ((pw * zoom) / shots[0].w) + 40, h = Math.min(full, 1000), y = o.y ?? (full > 860 ? 128 : (H - full) / 2);

@@ -51,7 +51,7 @@ export const covers = [
   /* ── التوصيل ── */
   { n: "Wasselak", s: work("wasselak-2", "wasselak-1"), g: "#e0192f", hot: "#ffe08c", w: "plates", lay: "two", lifts: [{ r: 28, k: 1.2 }, { r: 12, k: 1.2 }],
     ar: ["مطاعم الحيّ", "على بابك", "اطلب من المتاجر القريبة، وتابع طلبك لحظة بلحظة."], en: ["The neighbourhood,", "at your door", "Order from nearby shops and follow it live."] },
-  { n: "Wasselak Captain", s: work("wasselak-captain-1", "wasselak-captain-2"), g: "#24252c", hot: "#ff5a68", w: ["streets", {}], lifts: [{ r: 6, k: 1.26 }, { r: [18, 87, 229, 66], k: 1.5, dx: -60, rad: 0.5, rim: 0, inset: 6 }],
+  { n: "Wasselak Captain", s: work("wasselak-captain-1", "wasselak-captain-2"), g: "#24252c", hot: "#ff5a68", w: ["streets", {}], lifts: [{ r: 6, k: 1.26 }, { r: [18, 87, 229, 66], k: 1.5, dx: -38, rad: 0.5, rim: 0, inset: 6 }],
     ar: ["عرض الطلب", "يصل بالصوت", "يقبله المندوب، ويفتح المسار، ويرى مستحقّاته."], en: ["Offers arrive", "with a sound", "Accept, open the route and see what you earned."] },
   { n: "Wasselak Business", s: work("wasselak-business-1", "wasselak-business-2"), g: "#fbd3cd", hot: "#b80f24", w: ["awning", { b: "#fff6f4" }], lay: "two", y: 110, y2: 268, lifts: [{ r: 1, k: 1.22 }],
     ar: ["المطبخ يعرف", "قبل أن يُسأل", "الطلب يصل المتجر بتنبيه، فيقبله أو يعلن جاهزيته."], en: ["The kitchen knows", "before you ask", "Orders ring in; accept, decline or mark them ready."] },
@@ -85,13 +85,13 @@ export const covers = [
     ar: ["المطالبات والسحب", "بلا انتظار", "فريق عزبة يراجع المدفوعات والمحافظ والقيود."], en: ["Claims and payouts,", "not left waiting", "The Azbah team reviews payments, wallets and entries."] },
   { n: "Azbah Web", s: ["live-azbah.webp"], g: "#0f5a40", hot: "#f0c48f", w: ["dunes", { tent: 0, mx: 1450, my: 150 }], lay: "web", bar: "#0b3b2a",
     ar: ["الدعوة رابط", "يفتح التطبيق", "ومن لا يملكه يصل إلى متجر جهازه مباشرة."], en: ["An invite link", "opens the app", "No app yet? It lands on the right store for the phone."] },
-  { n: "Ezbh", s: work("ezbh-1", "ezbh-3"), g: "#d99a5e", hot: "#4a1f07", w: ["dunes", { tent: 1, tx: 1330, ty: 906, ts: 0.9 }], lay: "two", lifts: [{ r: 4, k: 1.2 }],
+  { n: "Ezbh", s: work("ezbh-1", "ezbh-3"), g: "#d99a5e", hot: "#7d2606", w: ["dunes", { tent: 1, tx: 1330, ty: 906, ts: 0.9 }], lay: "two", lifts: [{ r: 4, k: 1.2 }],
     ar: ["من هنا بدأت", "عزبة", "مجموعات وفواتير واستطلاعات ومواقع على الخريطة."], en: ["Where Azbah", "started", "Groups, bills, polls and places on a map."] },
   { n: "Aleuhda", s: work("aleuhda-1", "aleuhda-2"), g: "#101a1f", hot: "#e3b45b", w: "cards", lay: "two", lifts: [{ r: 4, k: 1.2 }],
     ar: ["العهدة بحدّها", "ومن يحملها", "ميزانية لكل محفظة، وكل طلب دفع يمرّ بالمالك."], en: ["Petty cash,", "with a limit", "A budget per wallet, and the owner approves each request."] },
   { n: "Payment gateways", s: work("payments-1", "payments-2"), g: "#ee6a44", hot: "#1c2340", w: "cards", lay: "two", lifts: [{ r: 1, k: 1.24 }],
     ar: ["كل طرق الدفع", "بمحوّل لكل بوّابة", "مدى و Apple Pay والبطاقات، تعمل في عبر ووصال."], en: ["Every way to pay,", "one adapter each", "Cards, mada and Apple Pay, live in Abber and Wisal."] },
-  { n: "HyperPay Flutter", s: work("hyperpay-2", "hyperpay-3"), g: "#0b1440", hot: "#62d3f5", w: "cards", lay: "two", lifts: [{ r: 1, k: 1.24 }],
+  { n: "HyperPay Flutter", s: work("hyperpay-2", "hyperpay-3"), g: "#0b1440", hot: "#62d3f5", w: "cards", lay: "two", x: 222, pw: 536, x2: -96, lifts: [{ r: 1, k: 1.24 }],
     ar: ["جلسة دفع", "من شاشة واحدة", "نموذج تجريبي لربط HyperPay في Flutter."], en: ["A payment session", "from one screen", "A demo that wires HyperPay into Flutter."] },
 
   /* ── المنصّات الاجتماعية ── */
@@ -101,7 +101,7 @@ export const covers = [
     ar: ["شبكة اجتماعية", "عند باب الدخول", "هيكل من مرحلة التعلّم: شاشة الدخول وحدها."], en: ["A social network", "at its front door", "A learning-stage skeleton: the sign-in screen only."] },
   { n: "KingLink", s: work("kinglink-1", "kinglink-3"), g: "#0a8f43", hot: "#d8ff9e", w: "bubbles", lay: "two", lifts: [{ r: 6, k: 1.2 }],
     ar: ["مجموعة واتساب", "على مقاسك", "تصفّح الأقسام، وافتح الرابط، أو انشر رابطك."], en: ["A WhatsApp group", "that fits you", "Browse sections, open a link or post your own."] },
-  { n: "Linkati", s: ["linkati-1.webp", "linkati-2.webp"], g: "#c4f04f", hot: "#1d3b10", w: ["graph"], lay: "two", lifts: [{ r: 2, k: 1.2 }, { r: 12, k: 1.2 }],
+  { n: "Linkati", s: ["linkati-1.webp", "linkati-2.webp"], g: "#c4f04f", hot: "#1f7a34", w: ["graph"], lay: "two", lifts: [{ r: 2, k: 1.2 }, { r: 12, k: 1.2 }],
     ar: ["رابط الانضمام", "بعد مراجعة", "كل رابط يمرّ على المشرف قبل أن يظهر."], en: ["Join links,", "checked first", "Every link passes a moderator before it shows."] },
   { n: "Story", s: work("story-1", "story-3"), g: "#ffd9c4", hot: "#c23f14", w: "ripple", lay: "pair",
     ar: ["صورتك", "ومن يتابعك", "قصّ وارفع وتابع، وخلاصة وشبكة منشورات."], en: ["Your photo and", "who follows it", "Crop, upload, follow, with a feed and a grid."] },
@@ -121,7 +121,7 @@ export const covers = [
     ar: ["السلّة تعمل", "حتى للزائر", "أوّل متجر Django: سلّة وعنوان شحن وزرّ PayPal."], en: ["A cart that works", "for guests too", "A first Django store with shipping details and PayPal."] },
   { n: "E-commerce Pro", g: "#0d3d57", hot: "#ffc21f", w: "shelf", lay: "web", bar: "#eef0f2", lifts: [{ r: 2, k: 1.16 }],
     ar: ["المتجر نفسه", "وخلفه إدارته", "الإصدار الثاني: لوحة تحكّم بجداول الطلبات."], en: ["The same store,", "now with a back office", "Version two adds an admin dashboard for orders."] },
-  { n: "Mateam", s: work("mateam-app-2", "mateam-app-1"), g: "#f28a33", hot: "#4a1402", w: "plates", lifts: [{ r: 0, k: 1.16 }],
+  { n: "Mateam", s: work("mateam-app-2", "mateam-app-1"), g: "#a83e14", hot: "#ffd08a", w: "plates", lifts: [{ r: 0, k: 1.16 }],
     ar: ["من القائمة", "إلى المطبخ", "موقع طلبات بلوحات للمطبخ والتوصيل، وتطبيق مرافق."], en: ["From the menu", "to the kitchen", "An ordering site with kitchen and delivery boards, plus an app."] },
   { n: "WiseBuy", s: ["code-wisebuy.webp"], g: "#dff0c8", hot: "#2f6b1e", edge: "#a6e07f", w: "tags", lay: "code", ox: 0, oy: 330, zoom: 1.7, lifts: [{ r: [16, 972, 850, 178], k: 1.24, dx: 16 }],
     ar: ["أيّ المتجرين", "أرخص؟", "سكربتات بحثية تجمع الأسعار وتقيس رأي المشترين."], en: ["Which store", "is cheaper?", "Research scripts that collect prices and read buyer sentiment."] },
@@ -130,7 +130,7 @@ export const covers = [
   { n: "Somow", s: ["live-somow.webp"], g: "#5cc4c0", hot: "#073b46", w: "layers", lay: "web",
     ar: ["شركة تقنية", "بموقع يشبهها", "الخدمات ودراسات الحالة والوظائف بالعربية والإنجليزية."], en: ["A tech company,", "a site to match", "Services, case studies and careers in Arabic and English."] },
   { n: "Moqawlat", s: work("moqawlat-3", "moqawlat-1"), g: "#1b2263", hot: "#efc27a", w: "bricks", lay: "two", lifts: [{ r: 2, k: 1.2 }, { r: 10, k: 1.2 }],
-    ar: ["لكل مقاول", "دفتر لا يخطئ", "العقود والعمّال والديون بعدّة عملات، وقفل شهري."], en: ["For contractors,", "books that hold", "Contracts, workers and debts in many currencies, closed monthly."] },
+    ar: ["ديون المقاول", "في دفتر واحد", "عقود وعمّال وقبض وصرف بعدّة عملات، وقفل شهري."], en: ["A contractor's debts,", "in one book", "Contracts, workers and debts in many currencies, closed monthly."] },
   { n: "Purete", g: "#122347", hot: "#6fd0c4", w: "table", lay: "web", bar: "#eef0f2",
     ar: ["كل خدمة", "بقاعدتها", "خدمات Django مستقلّة تتخاطب عبر gRPC خلف NGINX."], en: ["Each service", "owns its data", "Independent Django services talking gRPC behind NGINX."] },
   { n: "AppProof", s: work("appproof-app-1", "appproof-app-3"), g: "#0e2430", hot: "#4be39a", w: "checks", lay: "two", lifts: [{ r: 2, k: 1.2 }],
@@ -141,7 +141,7 @@ export const covers = [
   /* ── الشبكات ── */
   { n: "MikroTik Manager Pro", s: work("mikrotik-1", "mikrotik-3"), g: "#0c2a55", hot: "#5cc8ff", w: "signal", lay: "two", lifts: [{ r: 2, k: 1.2 }],
     ar: ["شبكتك كلّها", "من هاتفك", "يخاطب RouterOS مباشرة: المستخدمون والكروت والسجلّات."], en: ["Your network,", "from your phone", "Talks to RouterOS directly: users, vouchers and logs."] },
-  { n: "Custom Socket Push", s: ["code-socket-push.webp"], g: "#ffcf3f", hot: "#5a3200", edge: "#ffcf3f", w: "ripple", lay: "code", ox: 0, oy: 330, zoom: 1.9, lifts: [{ r: [54, 998, 740, 94], k: 1.2, dx: 20 }],
+  { n: "Custom Socket Push", s: ["code-socket-push.webp"], g: "#ffcf3f", hot: "#a03c00", edge: "#ffcf3f", w: "ripple", lay: "code", ox: 0, oy: 330, zoom: 1.9, lifts: [{ r: [54, 998, 740, 94], k: 1.2, dx: 20 }],
     ar: ["كيف يصل", "الإشعار؟", "تجربة مبكّرة برموز Firebase وإشعارات محلية."], en: ["How does a push", "get here?", "An early experiment with Firebase tokens and local alerts."] },
 
   /* ── التعليم ── */
@@ -159,7 +159,7 @@ export const covers = [
     ar: ["ثلاث حلوى", "وتبدأ الفرقعة", "محرّك مطابقة خاصّ، وحلّال يتحقّق من كل مرحلة."], en: ["Match three", "and it pops", "A custom match engine and a solver that checks every level."] },
   { n: "Jumal", s: work("jumal-1", "jumal-2"), g: "#0f8f6b", hot: "#ffe07a", w: ["letters", { t: ["ج", "م", "ل", "ك", "ة", "ن", "ي", "و"] }], lay: "two", lifts: [{ r: [85, 294, 456, 138], k: 1.2, rim: 0 }],
     ar: ["الكلمة مخبّأة", "بين الحروف", "ارسمها على الشبكة، واكسب نجومك قبل الوقت."], en: ["The word hides", "in the letters", "Trace it on the grid and earn stars against the clock."] },
-  { n: "TicTacTonz", s: work("tictactonz-2", "tictactonz-1"), g: "#e8d5f5", hot: "#6a2aa8", w: "xo", lay: "two", lifts: [{ r: 6, k: 1.12, dy: 30 }],
+  { n: "TicTacTonz", s: work("tictactonz-2", "tictactonz-1"), g: "#e8d5f5", hot: "#6a2aa8", w: "xo", lay: "two", x: 222, pw: 536, x2: -96, lifts: [{ r: 6, k: 1.12, dy: 30 }],
     ar: ["أتحدّاك", "على هاتف واحد", "إكس أو للاعبَين، والرصيد محفوظ لكل منهما."], en: ["You versus me,", "one phone", "Two-player noughts and crosses that keeps score."] },
   { n: "Crush Game", g: "#ff86b6", hot: "#6b1140", w: ["candy", { k: ["#ffd9e8", "#ffc1da", "#ff6aa6", "#ffe3ef", "#e94f93"] }], lay: "badge",
     ar: ["لعبة مطابقة", "لم تُكتب بعد", "هيكل Flutter مبدئي، بلا لوحة لعب ولا منطق."], en: ["A match game,", "not written yet", "A Flutter starter with no board and no game logic."] },
@@ -173,7 +173,7 @@ export const covers = [
     ar: ["المقطع والتعليق", "بضغطة واحدة", "نصّ متزامن بكل كلمة، وفحص جودة قبل الرفع."], en: ["Clip and voiceover", "in a single run", "Word-timed captions and a quality audit before upload."] },
   { n: "TruckGo AI", s: ["code-truckgo-ai.webp"], g: "#1d7a67", hot: "#ffd46b", w: "topo", lay: "code", ox: 0, oy: 330, zoom: 1.9, lifts: [{ r: [14, 870, 800, 94], k: 1.12, dx: 10 }],
     ar: ["كم تكلّف", "هذه الشحنة؟", "تجربة تعلّم آلة تقدّر السعر وتجمّع مواقع التحميل."], en: ["What will this", "load cost?", "A machine-learning study that prices trips and clusters pickups."] },
-  { n: "Etimad Tenders", g: "#e4e0fb", hot: "#4a37b8", w: "sheets", lay: "web", bar: "#ffffff", lifts: [{ r: 1, k: 1.2 }],
+  { n: "Etimad Tenders", g: "#e4e0fb", hot: "#4a37b8", w: "sheets", lay: "web", bar: "#17171d", zoom: 1.42, ox: 336, oy: 50, lifts: [{ r: [520, 190, 582, 134], k: 1.1, dx: 34 }],
     ar: ["المنافسة المناسبة", "قبل فواتها", "يرصد منصّة اعتماد، ويفرز الكراسات، ويجهّز مسودة العرض."], en: ["The right tender,", "before it closes", "Watches Etimad, sorts the booklets and drafts the bid."] },
 
   /* ── مفتوح المصدر ── */
@@ -213,7 +213,7 @@ export const covers = [
     ar: ["ثماني حاسبات", "في صفحة واحدة", "من العلمية وأقساط القرض إلى الإكرامية والخصم."], en: ["Eight calculators,", "one page", "Scientific and loans to tips and discounts."] },
   { n: "BrainQuiz", s: ["tool-brainquiz.webp"], g: "#8f35d1", hot: "#ffd75e", w: "answers", lay: "web", oy: 62,
     ar: ["أجب قبل", "أن ينتهي الوقت", "فئات ومستويات وسلسلة إجابات صحيحة تكبر."], en: ["Answer before", "time runs out", "Categories, levels and a streak that grows."] },
-  { n: "ResumeForge", s: ["tool-resumeforge.webp"], g: "#dcdafc", hot: "#3f35c4", w: "sheets", lay: "web", bar: "#ffffff", lifts: [{ r: 7, k: 1.1 }],
+  { n: "ResumeForge", s: ["tool-resumeforge.webp"], g: "#dcdafc", hot: "#3f35c4", w: "sheets", lay: "web", bar: "#17171d", lifts: [{ r: 7, k: 1.1 }],
     ar: ["اكتب سيرتك", "وشاهدها تكتمل", "معاينة حيّة بجوار النموذج، ثم PDF."], en: ["Write your résumé,", "watch it land", "A live page beside the form, then export to PDF."] },
   { n: "TimerPro", s: ["tool-timer.webp"], g: "#6a2fe0", hot: "#ffe08a", w: ["dial", { x: 800, y: 660, r: 700 }], lay: "web", lifts: [{ r: 0, k: 1.2 }],
     ar: ["ركّز، ثم", "استرح", "بومودورو وإيقاف وعدّ تنازلي وساعة عالمية."], en: ["Focus,", "then breathe", "Pomodoro, stopwatch, countdown and world clock."] },
