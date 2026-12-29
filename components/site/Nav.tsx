@@ -95,7 +95,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="glass mx-5 grid grid-cols-2 gap-1 rounded-3xl p-3 sm:grid-cols-3 xl:hidden"
+            className="glass bg-bg-700 mx-5 grid grid-cols-2 gap-1 rounded-3xl p-3 sm:grid-cols-3 xl:hidden"
           >
             {pages.map((p, i) => (
               <button

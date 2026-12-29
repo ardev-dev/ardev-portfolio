@@ -100,7 +100,15 @@ export function Deck() {
   }, [mounted, step, go, pages.length]);
 
   return (
-    <main className={cn("inset-0", mounted ? "fixed overflow-hidden" : "relative")}>
+    // ⚠️ **clip لا hidden.** الحاوية hidden تبقى قابلة للتمرير برمجياً: القفز إلى ‎#work عند فتح الرابط
+    // يمرّرها، فتُجمع إزاحته مع إزاحة الشريط (transform) وتظهر شاشة فارغة. و clip يمنع كل تمرير.
+    // و onScroll للمتصفّحات القديمة التي لا تعرف clip فتبقى على hidden.
+    <main
+      className={cn("inset-0", mounted ? "fixed overflow-hidden supports-[overflow:clip]:overflow-clip" : "relative")}
+      onScroll={(e) => {
+        if (mounted && e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+      }}
+    >
       <div
         className={cn("h-full w-full", mounted && "will-change-transform")}
         style={
