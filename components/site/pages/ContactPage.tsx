@@ -165,6 +165,9 @@ export function ContactPage() {
         <span>
           © {now?.getFullYear()} {t(profile.name)}
         </span>
+        <a href="/privacy" className="underline-offset-4 transition-colors hover:text-ink hover:underline">
+          {t({ en: "Privacy", ar: "الخصوصية" })}
+        </a>
         <span>{t({ en: "Built with Next.js — designed and coded by me.", ar: "بُني بـ Next.js — تصميماً وبرمجةً بيدي." })}</span>
       </div>
     </Shell>

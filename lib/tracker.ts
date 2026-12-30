@@ -9,6 +9,8 @@
  *  · معرّف الجلسة في sessionStorage (تبويب واحد)، وهويّة الزائر في كوكي خادمي.
  */
 
+import { readConsent } from "@/lib/consent";
+
 const ENDPOINT = "/api/track";
 // نبضة كل دقيقة بدل كل 15 ثانية: أربع مرّات أقلّ كتابةً في Firestore،
 // والدقّة المفقودة (≤60 ثانية في الجلسات المقطوعة فجأةً) لا تُغيّر أي قرار.
@@ -36,6 +38,8 @@ function sessionId(): string {
 }
 
 function send(payload: Payload, beacon = false): void {
+  // سُحبت الموافقة (هنا أو في تبويب آخر) → لا يخرج شيء، ولا حتى رسالة الإغلاق.
+  if (readConsent() === "denied") return;
   const body = JSON.stringify(payload);
   // sendBeacon يبقى في الطابور بعد إغلاق الصفحة؛ fetch لا يضمن ذلك.
   if (beacon && navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "application/json" }))) return;
@@ -256,7 +260,7 @@ export function startTracking(onEvent?: (name: string, params: Record<string, un
         queue.push({ name, label, value, atMs: Date.now() - started });
         dirty = true;
       }
-      onEvent?.(name, { label, value, session_id: sid, at_ms: Date.now() - started });
+      if (readConsent() !== "denied") onEvent?.(name, { label, value, session_id: sid, at_ms: Date.now() - started });
     },
   };
 
@@ -349,6 +353,7 @@ export function startTracking(onEvent?: (name: string, params: Record<string, un
   const finish = () => {
     if (finished) return;
     finished = true;
+    if (readConsent() === "denied") return;
     const m = metrics();
     send({ action: "end", ...m }, true);
     onEvent?.("session_end", { active_ms: m.activeMs, duration_ms: m.durationMs, max_scroll_pct: maxScrollPct });

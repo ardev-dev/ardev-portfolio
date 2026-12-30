@@ -4,9 +4,10 @@
  * تكون بقواعد Firebase وقيود النطاق — لا بإخفائها. لذلك تُكتب مباشرةً هنا.
  */
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
-import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
+import { initializeAnalytics, isSupported, type Analytics } from "firebase/analytics";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
+import { GA_ID } from "@/lib/consent";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC1YaNDggQ7qUxuRMXcbdaKiTpbQPd4fB8",
@@ -15,7 +16,7 @@ const firebaseConfig = {
   storageBucket: "ardev-portfolio.firebasestorage.app",
   messagingSenderId: "244543208168",
   appId: "1:244543208168:web:f0d7744f2a92f4af89e75d",
-  measurementId: "G-9C4GMC6V12",
+  measurementId: GA_ID,
 };
 
 /** تهيئة كسولة وآمنة من التكرار (Fast Refresh قد يُعيد تنفيذ الوحدة). */
@@ -31,7 +32,10 @@ export async function initAnalytics(): Promise<Analytics | null> {
   if (typeof window === "undefined") return null;
   try {
     if (!(await isSupported())) return null;
-    return getAnalytics(getFirebaseApp());
+    // «بلا إعلانات» في اللافتة يُفرَض هنا: لا Google Signals ولا إشارات تخصيص إعلاني.
+    return initializeAnalytics(getFirebaseApp(), {
+      config: { allow_google_signals: false, allow_ad_personalization_signals: false },
+    });
   } catch {
     return null;
   }

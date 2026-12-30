@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { logEvent } from "firebase/analytics";
 import { initAnalytics } from "@/lib/firebase";
 import { isOwnerDevice, startTracking } from "@/lib/tracker";
-import { Consent, type ConsentState } from "@/components/Consent";
+import { Consent } from "@/components/Consent";
+import { disableGa, onRevokedElsewhere, type ConsentState } from "@/lib/consent";
 
 /**
  * يُشغّل طبقتَي القياس بعد الموافقة فقط — لا يُصيّر شيئاً ولا يؤخّر الرسم:
@@ -41,8 +42,11 @@ export function Analytics() {
       console.error("[analytics] تعذّر بدء التتبّع:", e);
     }
 
+    const unwatch = onRevokedElsewhere(disableGa);
+
     return () => {
       cancelled = true;
+      unwatch();
       if (stop && !stopped.current) {
         stopped.current = true;
         stop();

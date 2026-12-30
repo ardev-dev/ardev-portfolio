@@ -2,22 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-
-const KEY = "ardev_consent";
-export type ConsentState = "granted" | "denied" | null;
-
-/** يقرأ الاختيار المحفوظ — null يعني أن الزائر لم يُسأل بعد. */
-export function readConsent(): ConsentState {
-  try {
-    const v = localStorage.getItem(KEY);
-    return v === "granted" || v === "denied" ? v : null;
-  } catch {
-    return null; // التخزين محجوب (تصفّح خاص) → نسأل ولا نفترض الموافقة
-  }
-}
+import { readConsent, saveConsent, type ConsentState } from "@/lib/consent";
 
 /**
- * لافتة موافقة على القياس. لا يبدأ أي تتبّع ولا تُضبط أي كوكي قبل "موافق" —
+ * لافتة موافقة على القياس. لا يبدأ أي تتبّع ولا تُضبط كوكي قياس قبل "موافق" —
  * هذا هو الترتيب الذي يتطلّبه GDPR فعليّاً (الموافقة قبل الجمع، لا بعده).
  */
 export function Consent({ onChange }: { onChange: (state: ConsentState) => void }) {
@@ -31,9 +19,7 @@ export function Consent({ onChange }: { onChange: (state: ConsentState) => void 
   }, [onChange]);
 
   const decide = (state: Exclude<ConsentState, null>) => {
-    try {
-      localStorage.setItem(KEY, state);
-    } catch {}
+    saveConsent(state);
     setVisible(false);
     onChange(state);
   };
@@ -50,9 +36,12 @@ export function Consent({ onChange }: { onChange: (state: ConsentState) => void 
     >
       <p className="text-[12.5px] leading-relaxed text-fg">
         {t({
-          en: "Analytics cookies — country, device, and which sections you read. No ads, nothing shared.",
-          ar: "كوكيز تحليلية — الدولة والجهاز والأقسام المقروءة. بلا إعلانات ولا مشاركة.",
-        })}
+          en: "With your OK, I and Google Analytics record your visit: IP address, approximate location, device, and what you read and click. No ads.",
+          ar: "بموافقتك أسجّل زيارتك أنا وGoogle Analytics: عنوان IP، والموقع التقريبي، والجهاز، وما تقرؤه وتنقره. بلا إعلانات.",
+        })}{" "}
+        <a href="/privacy" className="text-ink underline underline-offset-4">
+          {t({ en: "Details", ar: "التفاصيل" })}
+        </a>
       </p>
       <div className="mt-3.5 flex flex-wrap gap-2">
         <button

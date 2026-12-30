@@ -187,6 +187,14 @@ export async function GET(req: Request) {
   return NextResponse.json({ ip: clientIp(req.headers) });
 }
 
+/** سحب الموافقة: يمسح كوكي الزائر (httpOnly فلا يصلها المتصفّح). لا يمسّ القاعدة. */
+export async function DELETE(req: Request) {
+  if (!sameOrigin(req.headers)) return new NextResponse(null, { status: 403 });
+  const res = new NextResponse(null, { status: 204 });
+  res.cookies.set(VISITOR_COOKIE, "", { httpOnly: true, path: "/", maxAge: 0 });
+  return res;
+}
+
 export async function POST(req: Request) {
   // قبل أيّ قراءة من القاعدة: الطلب المرفوض لا يكلّف شيئاً.
   if (!sameOrigin(req.headers)) return new NextResponse(null, { status: 403 });
